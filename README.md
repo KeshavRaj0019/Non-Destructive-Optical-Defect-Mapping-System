@@ -126,6 +126,12 @@ git push
 
 If you both edit `CLAUDE.md`, merge conflicts are likely. Pull first and keep its "Current status" section current.
 
+## Progress and Video Logs
+
+The videos of the progress on the experimental apparatus setup can be found in the following drive link:
+
+[Progress and video logs (Google Drive)](https://drive.google.com/drive/folders/12iTl76koI7A0RYnXcpf26X6YLkuKwScD)
+
 ## Acknowledgements and licence
 
 Project concept: *Non-Destructive Optical Defect Mapping System: Project Ideation Process* (M. Sriraman and D. S. Keshav Raj, IIT Delhi). No licence has been chosen yet, so all rights are reserved by default; add a `LICENSE` file when you decide how others may reuse the work.
