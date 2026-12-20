@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galvo wiring pinouts</title>
+<style>
+:root{--bg:#ffffff;--fg:#1f2328;--muted:#57606a;--line:#d0d7de;--card:#f6f8fa;
+--red:#c62828;--amber:#9a5b00;--green:#1a7f37;--redbg:#fdecea;--amberbg:#fff4e0;--greenbg:#e9f5ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--line:#30363d;--card:#161b22;
+--red:#ff7b72;--amber:#e3b341;--green:#56d364;--redbg:#3d1d1d;--amberbg:#3a2c10;--greenbg:#12301c}}
+:root[data-theme="dark"]{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--line:#30363d;--card:#161b22;
+--red:#ff7b72;--amber:#e3b341;--green:#56d364;--redbg:#3d1d1d;--amberbg:#3a2c10;--greenbg:#12301c}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;margin:0}
+main{max-width:920px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:26px;margin:0 0 4px}
+h3{font-size:16px;margin:18px 0 6px;color:var(--muted)}
+h2{font-size:20px;margin:40px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.sub{color:var(--muted);margin:0 0 16px}
+.what{margin:0 0 12px}
+img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff;margin:4px 0 12px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:13px}
+td:first-child,td:nth-child(2){white-space:nowrap;font-weight:600}
+.nc td{color:var(--muted);font-weight:normal}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:10px;white-space:nowrap}
+.chk{color:var(--amber);background:var(--amberbg)}
+.ok{color:var(--green);background:var(--greenbg)}
+.flow{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-family:ui-monospace,"DejaVu Sans Mono",Consolas,monospace;font-size:14px;line-height:1.8;overflow-x:auto;white-space:nowrap}
+.warn{border-left:4px solid var(--red);padding:6px 12px;background:var(--redbg);border-radius:4px;margin:12px 0}
+.wrap{overflow-x:auto}
+a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<h1>Galvo scanner: the pins you wire</h1>
+<p class="sub">Only the connectors and chips you connect yourself. The driver board's own chips and the pre-wired galvo cables are left out; they are in the <a href="open_questions.html">open questions page</a>.
+<span class="tag ok">measured / datasheet</span> <span class="tag chk">label only - check with a meter</span></p>
+
+<div class="flow">
+Laptop --USB--&gt; Nano --SPI--&gt; MCP4922 (0..5 V) --&gt; TL084 (-5..+5 V) --&gt; driver J2 --&gt; mirrors<br>
+PSU O3 (+/-15 V) --&gt; driver J1 &nbsp;&nbsp;&nbsp; PSU O6 (+/-15 V) --&gt; TL084 &nbsp;&nbsp;&nbsp; Nano 5V --&gt; MCP4922
+</div>
+
+<!-- ======================================================= -->
+<h2>Interface board: how it all connects</h2>
+<p class="what">Your interface board, with the laptop, driver, laser and PSU drawn as external blocks. Build the direct-mode version today. When the TL084 arrives, add the level shifter, set <code>DIRECT_DRIVE 0</code> in the firmware, re-flash and recalibrate.</p>
+<h3>Today: direct mode (no TL084)</h3>
+<a href="diagrams/interface_direct.svg"><img src="diagrams/interface_direct.svg" alt="Interface board in direct mode: Nano and MCP4922 wired straight to driver J2"></a>
+<h3>Final: with the TL084 level shifter</h3>
+<a href="diagrams/interface_tl084.svg"><img src="diagrams/interface_tl084.svg" alt="Interface board with the TL084 level shifter, 2.5 V reference and +/-15 V supply from PSU O6"></a>
+
+<!-- ======================================================= -->
+<h2>1. Galvo driver board: J1 and J2</h2>
+<p class="what">J1 powers the driver. J2 is where your interface board tells it where to point each mirror: the voltage on X and Y sets the angle, 0 V is centre.</p>
+<img src="diagrams/wiring_driver_plugs.svg" alt="Driver J1 power plug and J2 signal plug">
+<div class="wrap"><table>
+<tr><th>Plug</th><th>Pin</th><th>Name</th><th>What it does</th><th>Status</th></tr>
+<tr><td>J1</td><td>left</td><td>+15 V</td><td>Positive supply for the driver's amplifiers and coil drive. From PSU O3 +15 V.</td><td><span class="tag chk">seller</span></td></tr>
+<tr><td>J1</td><td>middle</td><td>0 V</td><td>Driver ground. Also the reference that X and Y are measured against.</td><td><span class="tag ok">measured</span></td></tr>
+<tr><td>J1</td><td>right</td><td>-15 V</td><td>Negative supply. From PSU O3 -15 V.</td><td><span class="tag chk">seller</span></td></tr>
+<tr><td>J2</td><td>back</td><td>Y</td><td>Y-mirror position command, -5 to +5 V. From TL084 pin 7 through 100 ohm.</td><td><span class="tag chk">seller</span></td></tr>
+<tr><td>J2</td><td>middle</td><td>G</td><td>Signal ground. To your interface board's GND.</td><td><span class="tag chk">seller</span></td></tr>
+<tr><td>J2</td><td>front</td><td>X</td><td>X-mirror position command, -5 to +5 V. From TL084 pin 1 through 100 ohm.</td><td><span class="tag chk">seller</span></td></tr>
+</table></div>
+<p class="sub">J4 (the white horizontal plug right in front of the red J1, toward the trimpots) is a position <em>output</em>. Leave it unconnected.</p>
+
+<!-- ======================================================= -->
+<h2>2. Power supply TF-DP35: O3, O6 and mains in</h2>
+<p class="what">Turns 230 V mains into +15 V and -15 V. Only O3 and O6 have all three pins fitted: O3 feeds the driver, O6 feeds the TL084 on your board.</p>
+<img src="diagrams/wiring_psu_outputs.svg" alt="PSU outputs O3 and O6 and the AC input">
+<div class="warn"><strong>Wire by function, not by position.</strong> By the printed labels, O3 runs -15 / 0 / +15 from left to right, while driver J1 runs +15 / 0 / -15. Meter every lead end to end before plugging in: reversed &plusmn;15 V destroys the op-amps.</div>
+<div class="wrap"><table>
+<tr><th>Socket</th><th>Pin</th><th>Name</th><th>What it does</th><th>Status</th></tr>
+<tr><td>O3, O6</td><td>left</td><td>-15 V</td><td>Negative rail, 0.8 A total for both outputs. O3 to J1 right, O6 to TL084 pin 11.</td><td><span class="tag chk">assumed</span></td></tr>
+<tr><td>O3, O6</td><td>middle</td><td>0 V</td><td>Ground. Joins the common ground point with the Nano GND and driver ground.</td><td><span class="tag chk">assumed</span></td></tr>
+<tr><td>O3, O6</td><td>right</td><td>+15 V</td><td>Positive rail, 2.2 A total. O3 to J1 left, O6 to TL084 pin 4.</td><td><span class="tag chk">assumed</span></td></tr>
+<tr><td>AC in</td><td>1</td><td>L</td><td>Mains live. Through a fused, switched inlet.</td><td><span class="tag ok">label</span></td></tr>
+<tr><td>AC in</td><td>2</td><td>N</td><td>Mains neutral. There is no earth pin: earth the metal bracket instead.</td><td><span class="tag ok">label</span></td></tr>
+</table></div>
+<p class="sub">Check O3 and O6 with nothing plugged in: black probe on the middle pin, red on each outer pin. You should read -15 V on one side and +15 V on the other.</p>
+
+<!-- ======================================================= -->
+<h2>3. MCP4922: the DAC</h2>
+<p class="what">Takes 12-bit numbers from the Nano over SPI and turns them into two voltages, 0 to 5 V: channel A for X, channel B for Y. Code 2048 = 2.5 V = mirror centred.</p>
+<img src="diagrams/wiring_mcp4922.svg" alt="MCP4922 pinout">
+<div class="wrap"><table>
+<tr><th>Pin</th><th>Name</th><th>Connect to</th><th>What it does</th></tr>
+<tr><td>1</td><td>VDD</td><td>Nano 5V, 100 nF to GND</td><td>Chip supply.</td></tr>
+<tr class="nc"><td>2</td><td>NC</td><td>nothing</td><td>Not connected inside the chip.</td></tr>
+<tr><td>3</td><td>/CS</td><td>Nano D10</td><td>Chip select. The Nano pulls it low while it sends one value.</td></tr>
+<tr><td>4</td><td>SCK</td><td>Nano D13</td><td>SPI clock.</td></tr>
+<tr><td>5</td><td>SDI</td><td>Nano D11</td><td>SPI data in: which channel, plus the 12-bit value.</td></tr>
+<tr class="nc"><td>6, 7</td><td>NC</td><td>nothing</td><td>Not connected.</td></tr>
+<tr><td>8</td><td>/LDAC</td><td>Nano D8</td><td>Latch. A short low pulse updates X and Y at the same instant, so the beam moves in a straight line.</td></tr>
+<tr><td>9</td><td>/SHDN</td><td>5V</td><td>Shutdown, active low. Tied high so the chip is always on.</td></tr>
+<tr><td>10</td><td>VOUTB</td><td>10k to TL084 pin 5</td><td>Y output, 0 to 5 V.</td></tr>
+<tr><td>11</td><td>VREFB</td><td>5V</td><td>Full-scale reference for channel B (4095 = 5 V).</td></tr>
+<tr><td>12</td><td>VSS</td><td>GND</td><td>Ground.</td></tr>
+<tr><td>13</td><td>VREFA</td><td>5V</td><td>Full-scale reference for channel A.</td></tr>
+<tr><td>14</td><td>VOUTA</td><td>10k to TL084 pin 3</td><td>X output, 0 to 5 V.</td></tr>
+</table></div>
+
+<!-- ======================================================= -->
+<h2>4. TL084: the level shifter</h2>
+<p class="what">Turns the DAC's 0 to 5 V into the -5 to +5 V the driver wants: Vout = 2 x (Vdac - 2.5 V). Amp 1 does X, amp 2 does Y, amp 3 makes a steady 2.5 V mid-point, and amp 4 is a spare.</p>
+<img src="diagrams/wiring_tl084.svg" alt="TL084 pinout">
+<div class="wrap"><table>
+<tr><th>Pin</th><th>Name</th><th>Connect to</th><th>What it does</th></tr>
+<tr><td>1</td><td>OUT1</td><td>100 ohm to driver J2 X; 20k to pin 2</td><td>X output, -5 to +5 V.</td></tr>
+<tr><td>2</td><td>IN1-</td><td>10k from VMID (pin 8); 20k from pin 1</td><td>Subtracts the 2.5 V mid-point and sets gain for X.</td></tr>
+<tr><td>3</td><td>IN1+</td><td>10k from MCP4922 pin 14; 20k to GND</td><td>X signal in.</td></tr>
+<tr><td>4</td><td>V+</td><td>+15 V from PSU O6; 100 nF + 10 uF to GND</td><td>Positive supply.</td></tr>
+<tr><td>5</td><td>IN2+</td><td>10k from MCP4922 pin 10; 20k to GND</td><td>Y signal in.</td></tr>
+<tr><td>6</td><td>IN2-</td><td>10k from VMID (pin 8); 20k from pin 7</td><td>Subtracts the mid-point and sets gain for Y.</td></tr>
+<tr><td>7</td><td>OUT2</td><td>100 ohm to driver J2 Y; 20k to pin 6</td><td>Y output, -5 to +5 V.</td></tr>
+<tr><td>8</td><td>OUT3</td><td>pins 2 and 6 (via 10k each); pin 9</td><td>VMID: buffered 2.5 V reference.</td></tr>
+<tr><td>9</td><td>IN3-</td><td>pin 8</td><td>Makes amp 3 a unity-gain buffer.</td></tr>
+<tr><td>10</td><td>IN3+</td><td>5V via 10k, GND via 10k, 100 nF to GND</td><td>2.5 V divider input for the mid-point.</td></tr>
+<tr><td>11</td><td>V-</td><td>-15 V from PSU O6; 100 nF + 10 uF to GND</td><td>Negative supply.</td></tr>
+<tr class="nc"><td>12</td><td>IN4+</td><td>GND</td><td>Spare amp: input grounded so it stays quiet.</td></tr>
+<tr class="nc"><td>13</td><td>IN4-</td><td>pin 14</td><td>Spare amp wired as a follower.</td></tr>
+<tr class="nc"><td>14</td><td>OUT4</td><td>pin 13 only</td><td>Spare amp output. Nothing else.</td></tr>
+</table></div>
+
+<!-- ======================================================= -->
+<h2>5. Arduino Nano</h2>
+<p class="what">Gets coordinates and patterns from the laptop over USB, stores up to 300 points, and sends them to the DAC at a fixed rate. Powered from USB only.</p>
+<img src="diagrams/wiring_nano.svg" alt="Arduino Nano pinout with used pins">
+<div class="wrap"><table>
+<tr><th>Pin</th><th>Name</th><th>Connect to</th><th>What it does</th></tr>
+<tr><td>USB</td><td>-</td><td>laptop</td><td>Power (5 V) and the serial link at 115200 baud.</td></tr>
+<tr><td>D13</td><td>SCK</td><td>MCP4922 pin 4</td><td>SPI clock.</td></tr>
+<tr><td>D11</td><td>MOSI</td><td>MCP4922 pin 5</td><td>SPI data to the DAC.</td></tr>
+<tr><td>D10</td><td>/CS</td><td>MCP4922 pin 3</td><td>Selects the DAC.</td></tr>
+<tr><td>D8</td><td>/LDAC</td><td>MCP4922 pin 8</td><td>Updates X and Y together.</td></tr>
+<tr><td>D5</td><td>laser</td><td>laser TTL input (optional)</td><td>Laser on/off for each point; off during blanked moves.</td></tr>
+<tr><td>5V</td><td>5V</td><td>MCP4922 pins 1, 9, 11, 13; 10k divider for VMID</td><td>Supply and reference for the DAC and the 2.5 V mid-point.</td></tr>
+<tr><td>GND</td><td>GND</td><td>common ground point</td><td>Must meet PSU 0 V, driver ground and TL084 ground at one point.</td></tr>
+<tr class="nc"><td>VIN</td><td>VIN</td><td>nothing</td><td>Not used. Never connect +15 V here.</td></tr>
+</table></div>
+<p class="sub">Clone boards are sometimes printed differently: if your board's labels disagree with this drawing, follow the board.</p>
+</main>
+</body>
+</html>

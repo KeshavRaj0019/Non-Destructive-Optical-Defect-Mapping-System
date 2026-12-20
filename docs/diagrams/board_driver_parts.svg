@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1010" viewBox="0 0 1500 1010" font-family="'DejaVu Sans Mono','Liberation Mono',Menlo,Consolas,monospace" xml:space="preserve" style="white-space:pre">
+<title>Galvo driver board - part pinouts</title>
+<desc>Pinouts of the chips, transistors, trimpots, resistors and capacitors on the galvo driver board.</desc>
+<rect x="0" y="0" width="1500" height="1010" fill="#ffffff"/>
+<text x="40" y="42" font-size="20" text-anchor="start" fill="#1f2328" font-weight="bold">Galvo driver board - pinout of each part</text>
+<text x="40" y="66" font-size="12" text-anchor="start" fill="#57606a">Top views. None of the part markings could be read in the photos, so every chip pinout here is the standard one for that part type.</text>
+<rect x="170" y="150" width="120" height="202" rx="3" fill="#fafbfc" stroke="#9a5b00" stroke-width="1.8" stroke-dasharray="6 4"/>
+<path d="M 220.0 150 A 10 10 0 0 0 240.0 150" fill="none" stroke="#9a5b00" stroke-width="1.4"/>
+<text x="230.0" y="120" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="bold">U1,&#160;U2,&#160;U3,&#160;U4&#160;&#160;(SOIC-14,&#160;x4)</text>
+<text x="230.0" y="138" font-size="11" text-anchor="middle" fill="#9a5b00">standard quad op-amp pinout ASSUMED</text>
+<rect x="156" y="169.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="176" y="177.0" font-size="11" text-anchor="start" fill="#57606a">1</text>
+<text x="150" y="177.0" font-size="12" text-anchor="end" fill="#9a5b00">OUT1</text>
+<rect x="290" y="169.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="284" y="177.0" font-size="11" text-anchor="end" fill="#57606a">14</text>
+<text x="310" y="177.0" font-size="12" text-anchor="start" fill="#9a5b00">OUT4</text>
+<rect x="156" y="195.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="176" y="203.0" font-size="11" text-anchor="start" fill="#57606a">2</text>
+<text x="150" y="203.0" font-size="12" text-anchor="end" fill="#9a5b00">IN1-</text>
+<rect x="290" y="195.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="284" y="203.0" font-size="11" text-anchor="end" fill="#57606a">13</text>
+<text x="310" y="203.0" font-size="12" text-anchor="start" fill="#9a5b00">IN4-</text>
+<rect x="156" y="221.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="176" y="229.0" font-size="11" text-anchor="start" fill="#57606a">3</text>
+<text x="150" y="229.0" font-size="12" text-anchor="end" fill="#9a5b00">IN1+</text>
+<rect x="290" y="221.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="284" y="229.0" font-size="11" text-anchor="end" fill="#57606a">12</text>
+<text x="310" y="229.0" font-size="12" text-anchor="start" fill="#9a5b00">IN4+</text>
+<rect x="156" y="247.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="176" y="255.0" font-size="11" text-anchor="start" fill="#57606a">4</text>
+<text x="150" y="255.0" font-size="12" text-anchor="end" fill="#9a5b00">V+</text>
+<rect x="290" y="247.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="284" y="255.0" font-size="11" text-anchor="end" fill="#57606a">11</text>
+<text x="310" y="255.0" font-size="12" text-anchor="start" fill="#9a5b00">V-</text>
+<rect x="156" y="273.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="176" y="281.0" font-size="11" text-anchor="start" fill="#57606a">5</text>
+<text x="150" y="281.0" font-size="12" text-anchor="end" fill="#9a5b00">IN2+</text>
+<rect x="290" y="273.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="284" y="281.0" font-size="11" text-anchor="end" fill="#57606a">10</text>
+<text x="310" y="281.0" font-size="12" text-anchor="start" fill="#9a5b00">IN3+</text>
+<rect x="156" y="299.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="176" y="307.0" font-size="11" text-anchor="start" fill="#57606a">6</text>
+<text x="150" y="307.0" font-size="12" text-anchor="end" fill="#9a5b00">IN2-</text>
+<rect x="290" y="299.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="284" y="307.0" font-size="11" text-anchor="end" fill="#57606a">9</text>
+<text x="310" y="307.0" font-size="12" text-anchor="start" fill="#9a5b00">IN3-</text>
+<rect x="156" y="325.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="176" y="333.0" font-size="11" text-anchor="start" fill="#57606a">7</text>
+<text x="150" y="333.0" font-size="12" text-anchor="end" fill="#9a5b00">OUT2</text>
+<rect x="290" y="325.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="284" y="333.0" font-size="11" text-anchor="end" fill="#57606a">8</text>
+<text x="310" y="333.0" font-size="12" text-anchor="start" fill="#9a5b00">OUT3</text>
+<circle cx="192" cy="162" r="3" fill="#9a5b00" stroke="#9a5b00" stroke-width="1.4"/>
+<text x="60" y="420" font-size="11" text-anchor="start" fill="#57606a">Marking on the chips not readable. ST logo seen.</text>
+<text x="60" y="437" font-size="11" text-anchor="start" fill="#57606a">If they are LM324 / TL074-class (most likely),</text>
+<text x="60" y="454" font-size="11" text-anchor="start" fill="#57606a">pin 4 = +15 V and pin 11 = -15 V (or 0 V).</text>
+<rect x="640" y="150" width="120" height="124" rx="3" fill="#fafbfc" stroke="#9a5b00" stroke-width="1.8" stroke-dasharray="6 4"/>
+<path d="M 690.0 150 A 10 10 0 0 0 710.0 150" fill="none" stroke="#9a5b00" stroke-width="1.4"/>
+<text x="700.0" y="120" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="bold">U5&#160;&#160;(SOP-8,&#160;beside&#160;J2)</text>
+<text x="700.0" y="138" font-size="11" text-anchor="middle" fill="#9a5b00">AiP358 per seller (LM358 clone)</text>
+<rect x="626" y="169.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="646" y="177.0" font-size="11" text-anchor="start" fill="#57606a">1</text>
+<text x="620" y="177.0" font-size="12" text-anchor="end" fill="#9a5b00">OUT1</text>
+<rect x="760" y="169.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="754" y="177.0" font-size="11" text-anchor="end" fill="#57606a">8</text>
+<text x="780" y="177.0" font-size="12" text-anchor="start" fill="#9a5b00">V+</text>
+<rect x="626" y="195.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="646" y="203.0" font-size="11" text-anchor="start" fill="#57606a">2</text>
+<text x="620" y="203.0" font-size="12" text-anchor="end" fill="#9a5b00">IN1-</text>
+<rect x="760" y="195.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="754" y="203.0" font-size="11" text-anchor="end" fill="#57606a">7</text>
+<text x="780" y="203.0" font-size="12" text-anchor="start" fill="#9a5b00">OUT2</text>
+<rect x="626" y="221.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="646" y="229.0" font-size="11" text-anchor="start" fill="#57606a">3</text>
+<text x="620" y="229.0" font-size="12" text-anchor="end" fill="#9a5b00">IN1+</text>
+<rect x="760" y="221.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="754" y="229.0" font-size="11" text-anchor="end" fill="#57606a">6</text>
+<text x="780" y="229.0" font-size="12" text-anchor="start" fill="#9a5b00">IN2-</text>
+<rect x="626" y="247.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="646" y="255.0" font-size="11" text-anchor="start" fill="#57606a">4</text>
+<text x="620" y="255.0" font-size="12" text-anchor="end" fill="#9a5b00">V- / GND</text>
+<rect x="760" y="247.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="754" y="255.0" font-size="11" text-anchor="end" fill="#57606a">5</text>
+<text x="780" y="255.0" font-size="12" text-anchor="start" fill="#9a5b00">IN2+</text>
+<text x="700.0" y="216.0" font-size="11" text-anchor="middle" fill="#57606a">dual op-amp</text>
+<circle cx="662" cy="162" r="3" fill="#9a5b00" stroke="#9a5b00" stroke-width="1.4"/>
+<text x="560" y="420" font-size="11" text-anchor="start" fill="#57606a">Probably the input buffer for J2.</text>
+<text x="560" y="437" font-size="11" text-anchor="start" fill="#57606a">Marking not readable in the photos.</text>
+<text x="1170" y="120" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="bold">VR1-VR8&#160;&#160;(W103,&#160;3296-type)</text>
+<text x="1170" y="138" font-size="11" text-anchor="middle" fill="#1a7f37">10 kohm multiturn</text>
+<rect x="1110" y="160" width="120" height="90" rx="3" fill="#2f80ed" stroke="#1b5fb8" stroke-width="1.4"/>
+<circle cx="1206" cy="182" r="10" fill="#d4a017" stroke="#8a6a0a" stroke-width="1.4"/>
+<text x="1150" y="214" font-size="13" text-anchor="middle" fill="#ffffff" font-weight="bold">W103</text>
+<rect x="1127" y="250" width="6" height="26" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="1130" y="294" font-size="12" text-anchor="middle" fill="#1f2328" font-weight="bold">1</text>
+<text x="1130" y="310" font-size="11" text-anchor="middle" fill="#57606a">end</text>
+<rect x="1167" y="250" width="6" height="26" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="1170" y="294" font-size="12" text-anchor="middle" fill="#1f2328" font-weight="bold">2</text>
+<text x="1170" y="310" font-size="11" text-anchor="middle" fill="#57606a">wiper</text>
+<rect x="1207" y="250" width="6" height="26" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="1210" y="294" font-size="12" text-anchor="middle" fill="#1f2328" font-weight="bold">3</text>
+<text x="1210" y="310" font-size="11" text-anchor="middle" fill="#57606a">end</text>
+<text x="1040" y="345" font-size="11" text-anchor="start" fill="#c62828">Which trimpot sets what (size, gain,</text>
+<text x="1040" y="362" font-size="11" text-anchor="start" fill="#c62828">damping) is UNKNOWN. Factory-tuned:</text>
+<text x="1040" y="379" font-size="11" text-anchor="start" fill="#57606a">photograph and mark before touching.</text>
+<text x="220" y="510" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="bold">Q1,&#160;Q2&#160;&#160;(TO-220&#160;on&#160;the&#160;bracket)</text>
+<text x="220" y="528" font-size="11" text-anchor="middle" fill="#9a5b00">IF 5-lead TDA2030 / LM1875 class - ASSUMED</text>
+<rect x="140" y="560" width="160" height="34" rx="3" fill="#c9ced6" stroke="#8c959f" stroke-width="1.4"/>
+<circle cx="220" cy="577" r="9" fill="#ffffff" stroke="#8c959f" stroke-width="1.4"/>
+<rect x="140" y="594" width="160" height="70" rx="3" fill="#30363d" stroke="#30363d" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="220" y="634" font-size="11" text-anchor="middle" fill="#ffffff">front face</text>
+<rect x="153" y="664" width="6" height="40" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="156" y="722" font-size="12" text-anchor="middle" fill="#1f2328" font-weight="bold">1</text>
+<text x="156" y="738" font-size="11" text-anchor="middle" fill="#9a5b00">IN+</text>
+<rect x="185" y="664" width="6" height="40" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="188" y="722" font-size="12" text-anchor="middle" fill="#1f2328" font-weight="bold">2</text>
+<text x="188" y="738" font-size="11" text-anchor="middle" fill="#9a5b00">IN-</text>
+<rect x="217" y="664" width="6" height="40" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="220" y="722" font-size="12" text-anchor="middle" fill="#1f2328" font-weight="bold">3</text>
+<text x="220" y="738" font-size="11" text-anchor="middle" fill="#9a5b00">V-</text>
+<rect x="249" y="664" width="6" height="40" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="252" y="722" font-size="12" text-anchor="middle" fill="#1f2328" font-weight="bold">4</text>
+<text x="252" y="738" font-size="11" text-anchor="middle" fill="#9a5b00">OUT</text>
+<rect x="281" y="664" width="6" height="40" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="284" y="722" font-size="12" text-anchor="middle" fill="#1f2328" font-weight="bold">5</text>
+<text x="284" y="738" font-size="11" text-anchor="middle" fill="#9a5b00">V+</text>
+<text x="70" y="770" font-size="11" text-anchor="start" fill="#c62828">Number of leads not confirmed (3 or 5).</text>
+<text x="70" y="787" font-size="11" text-anchor="start" fill="#9a5b00">On TDA2030/LM1875 the tab is pin 3 (V-),</text>
+<text x="70" y="804" font-size="11" text-anchor="start" fill="#9a5b00">so the tab may sit at -15 V: keep tools off.</text>
+<text x="640" y="510" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="bold">Q3,&#160;Q4&#160;&#160;(TO-92,&#160;next&#160;to&#160;each&#160;galvo&#160;plug)</text>
+<text x="640" y="528" font-size="11" text-anchor="middle" fill="#c62828">identity UNKNOWN</text>
+<path d="M 600 630 L 600 580 A 40 40 0 0 1 680 580 L 680 630 Z" fill="#30363d" stroke="#30363d" stroke-width="1.4"/>
+<rect x="590" y="536" width="100" height="92" rx="3" fill="none" stroke="#c62828" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="640" y="612" font-size="11" text-anchor="middle" fill="#ffffff">flat face</text>
+<rect x="614" y="630" width="4" height="40" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="616" y="688" font-size="12" text-anchor="middle" fill="#1f2328" font-weight="bold">1</text>
+<rect x="638" y="630" width="4" height="40" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="640" y="688" font-size="12" text-anchor="middle" fill="#1f2328" font-weight="bold">2</text>
+<rect x="662" y="630" width="4" height="40" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="664" y="688" font-size="12" text-anchor="middle" fill="#1f2328" font-weight="bold">3</text>
+<text x="490" y="720" font-size="11" text-anchor="start" fill="#c62828">Likely a small regulator or transistor</text>
+<text x="490" y="737" font-size="11" text-anchor="start" fill="#c62828">feeding the galvo's position-sensor LED.</text>
+<text x="490" y="754" font-size="11" text-anchor="start" fill="#57606a">Pins 1-2-3 counted left to right, flat face</text>
+<text x="490" y="771" font-size="11" text-anchor="start" fill="#57606a">toward you. Read the marking to know more.</text>
+<text x="1020" y="510" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="bold">R1,&#160;R2&#160;&#160;('R100')</text>
+<text x="1020" y="528" font-size="11" text-anchor="middle" fill="#1a7f37">0.1 ohm current sense</text>
+<rect x="980" y="570" width="80" height="34" rx="3" fill="#30363d" stroke="#30363d" stroke-width="1.4"/>
+<text x="1020" y="592" font-size="12" text-anchor="middle" fill="#ffffff" font-weight="bold">R100</text>
+<line x1="950" y1="587" x2="980" y2="587" stroke="#1f2328" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="1060" y1="587" x2="1090" y2="587" stroke="#1f2328" stroke-width="1.4" stroke-linecap="round"/>
+<text x="940" y="640" font-size="11" text-anchor="start" fill="#57606a">Not polarised (2 ends).</text>
+<text x="940" y="657" font-size="11" text-anchor="start" fill="#1a7f37">R2 seen near JY (photo P01).</text>
+<text x="940" y="674" font-size="11" text-anchor="start" fill="#9a5b00">R1 near JX: position likely.</text>
+<text x="1300" y="510" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="bold">C1,&#160;C2&#160;&#160;(electrolytic)</text>
+<text x="1300" y="528" font-size="11" text-anchor="middle" fill="#1a7f37">+/-15 V bulk storage</text>
+<circle cx="1300" cy="590" r="34" fill="#eef7f0" stroke="#2d6a4f" stroke-width="1.4"/>
+<rect x="1266" y="578" width="18" height="24" rx="0" fill="#9aa5b1" stroke="#9aa5b1" stroke-width="1.4"/>
+<text x="1308" y="595" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="bold">+</text>
+<rect x="1286" y="624" width="4" height="24" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<rect x="1310" y="624" width="4" height="24" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="1288" y="664" font-size="13" text-anchor="middle" fill="#1a7f37" font-weight="bold">-</text>
+<text x="1312" y="664" font-size="13" text-anchor="middle" fill="#1a7f37" font-weight="bold">+</text>
+<text x="1300" y="684" font-size="11" text-anchor="middle" fill="#1a7f37">stripe marks the - leg</text>
+<text x="1180" y="720" font-size="11" text-anchor="start" fill="#57606a">Value not readable. Useful as test</text>
+<text x="1180" y="737" font-size="11" text-anchor="start" fill="#57606a">points: one cap's legs = +15 V and 0 V,</text>
+<text x="1180" y="754" font-size="11" text-anchor="start" fill="#57606a">the other's = 0 V and -15 V.</text>
+<text x="60" y="900" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold">Legend</text>
+<rect x="60" y="910" width="14" height="12" rx="2" fill="#1a7f37" stroke="#1a7f37" stroke-width="1.4"/>
+<text x="82" y="920" font-size="11" text-anchor="start" fill="#1f2328">seen clearly in the photos, measured, or datasheet</text>
+<rect x="60" y="928" width="14" height="12" rx="2" fill="#9a5b00" stroke="#9a5b00" stroke-width="1.4"/>
+<text x="82" y="938" font-size="11" text-anchor="start" fill="#1f2328">seller's label or our assumption - verify with a meter</text>
+<rect x="60" y="946" width="14" height="12" rx="2" fill="#c62828" stroke="#c62828" stroke-width="1.4"/>
+<text x="82" y="956" font-size="11" text-anchor="start" fill="#1f2328">unknown - measure before relying on it</text>
+<rect x="60" y="964" width="14" height="12" rx="2" fill="none" stroke="#1f2328" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="82" y="974" font-size="11" text-anchor="start" fill="#1f2328">dashed outline = part identity not verified</text>
+<text x="760" y="920" font-size="12" text-anchor="start" fill="#1f2328">To settle U1-U5, Q1-Q4: take sharp close-up photos of each</text>
+<text x="760" y="939" font-size="12" text-anchor="start" fill="#1f2328">marking with a phone flash at an angle, then compare.</text>
+</svg>

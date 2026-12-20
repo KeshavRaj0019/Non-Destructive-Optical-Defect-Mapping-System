@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+
+# per-run logs stay local; logs/run_index.csv and logs/README.md are tracked
+logs/runs/

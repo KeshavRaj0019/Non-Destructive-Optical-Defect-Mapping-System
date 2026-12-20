@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galvo pinout uncertainties</title>
+<style>
+:root{--bg:#ffffff;--fg:#1f2328;--muted:#57606a;--line:#d0d7de;--card:#f6f8fa;
+--red:#c62828;--amber:#9a5b00;--green:#1a7f37;--redbg:#fdecea;--amberbg:#fff4e0;--greenbg:#e9f5ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--line:#30363d;--card:#161b22;
+--red:#ff7b72;--amber:#e3b341;--green:#56d364;--redbg:#3d1d1d;--amberbg:#3a2c10;--greenbg:#12301c}}
+:root[data-theme="dark"]{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--line:#30363d;--card:#161b22;
+--red:#ff7b72;--amber:#e3b341;--green:#56d364;--redbg:#3d1d1d;--amberbg:#3a2c10;--greenbg:#12301c}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;margin:0}
+main{max-width:920px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:26px;margin:0 0 4px}
+h2{font-size:19px;margin:36px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.sub{color:var(--muted);margin:0 0 20px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:13px}
+td:first-child{white-space:nowrap;font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:10px;white-space:nowrap}
+.block{color:var(--red);background:var(--redbg)}
+.soon{color:var(--amber);background:var(--amberbg)}
+.later{color:var(--green);background:var(--greenbg)}
+code{font-family:ui-monospace,"DejaVu Sans Mono",Consolas,monospace;font-size:90%;background:var(--card);padding:1px 5px;border-radius:4px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.figs a{display:block;margin:0 0 18px}
+.figs img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+ol li,ul li{margin:4px 0}
+.wrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<main>
+<h1>Galvo scanner: what we don't know about the pinouts yet</h1>
+<p class="sub">Written 17 Dec 2026 from the 15 photos in <code>docs/photos</code>. The photos are WhatsApp copies (1280x720), so no chip marking or small silkscreen text could be read. The diagrams are at the bottom of this page.</p>
+
+<div class="box">
+<strong>In short.</strong> Three things must be measured before anything is powered:
+the <strong>driver power plug order</strong> (U3, middle pin now measured, outer two still open), the <strong>signal-input order</strong> (U4)
+and <strong>which PSU outputs give &plusmn;15 V</strong> (U15&ndash;U16).
+Before buying parts you also need the <strong>connector series and pitch</strong> (U17) and the <strong>pin-1 side</strong> of each connector (U1).
+Everything else can wait, or never needs solving as long as nobody re-pins the galvo cables.
+</div>
+
+<h2>Corrections to the first notes (fixed in all docs on 17 Dec)</h2>
+<ul>
+<li>Galvo connectors have <strong>7 pins, not 6</strong>.</li>
+<li>The driver signal input is a <strong>3-pin</strong> connector (Y, G, X). not 4&ndash;5 pins with X+/X-/Y+/Y-.</li>
+<li>The PSU does <strong>not</strong> have six usable 3-pin outputs: only <strong>two</strong> (O3, O6) have all three pins fitted.</li>
+<li>An SOP-8 chip (U5) sits right beside the signal input. It is probably the input buffer the seller calls AiP358.</li>
+</ul>
+
+<h2>Uncertainty list</h2>
+<p class="sub">
+<span class="tag block">before power</span> measure before switching anything on &nbsp;
+<span class="tag soon">before buying</span> needed to order connectors or lay out your board &nbsp;
+<span class="tag later">can wait</span> only matters for repairs or tuning
+</p>
+<div class="wrap">
+<table>
+<tr><th>#</th><th>What is uncertain</th><th>What we have now</th><th>How to settle it</th><th>When</th></tr>
+
+<tr><td>U1</td><td>No pin-1 mark on any driver connector</td><td>Our own labels: left/middle/right, back/front, 1&ndash;7 from the bracket end</td><td>Look for a triangle or square pad on the board under each plug (close-up photo)</td><td><span class="tag soon">before buying</span></td></tr>
+
+<tr><td>U2</td><td>Galvo cable: which of the 7 wires is coil, LED, photodiode, supply, 0 V</td><td>Colours only: red, white, black, black, yellow, white, red</td><td>Power off, unplug at the driver, ohms and diode test (steps on the galvo sheet)</td><td><span class="tag later">can wait</span></td></tr>
+
+<tr><td>U3</td><td>Driver power plug J1 order</td><td><strong>Middle pin: measured 17 Dec, shorted to J4's G pin</strong>, so almost certainly 0 V. Outer pins: seller's photo only, +15 V left and -15 V right</td><td>Power off, using the two big caps C1/C2 (stripe = - leg). Middle should beep to one leg of each cap. <strong>Left</strong> should beep to the <em>+ leg</em> of the cap whose stripe leg is 0 V. <strong>Right</strong> should beep to the <em>stripe leg</em> of the cap whose + leg is 0 V</td><td><span class="tag block">before power</span></td></tr>
+
+<tr><td>U4</td><td>Driver signal input J2 order</td><td>Seller's photo: Y at the back, G in the middle, X at the front</td><td>Power off: continuity from J2 middle to J1's middle pin (measured as ground). Then with power, size 0.2, feed one wire at a time and watch which mirror moves</td><td><span class="tag block">before power</span></td></tr>
+
+<tr><td>U5</td><td>Position output J4 (PY, G, PX)</td><td>G (middle) measured: shorted to J1 middle. PY and PX: seller's label only</td><td>Not needed. Leave it unconnected</td><td><span class="tag later">can wait</span></td></tr>
+
+<tr><td>U6</td><td>J2 input resistance about 100 kohm, J4 about 1 kohm</td><td>Seller's claim</td><td>Ohms from J2 X/Y to 0 V, power off (gives a rough check only)</td><td><span class="tag later">can wait</span></td></tr>
+
+<tr><td>U7</td><td>U1&ndash;U4 (SOIC-14): what chips they are</td><td>ST logo seen; standard quad op-amp pinout assumed</td><td>Sharp close-up of the markings, with the flash at an angle</td><td><span class="tag later">can wait</span></td></tr>
+
+<tr><td>U8</td><td>U5 (SOP-8): part and exact position</td><td>AiP358 per seller; seen beside J2 in photo P03</td><td>Close-up photo of the marking</td><td><span class="tag later">can wait</span></td></tr>
+
+<tr><td>U9</td><td>Q1/Q2 on the bracket: part, 3 or 5 leads, is the tab live?</td><td>TDA2030/LM1875 class assumed (5 leads, tab = -15 V)</td><td>Close-up of the marking and the leads. Until then treat both tabs as live</td><td><span class="tag later">can wait</span></td></tr>
+
+<tr><td>U10</td><td>Q3/Q4 (TO-92 near each galvo plug)</td><td>Unknown. Probably feeds the sensor LED</td><td>Close-up of the marking</td><td><span class="tag later">can wait</span></td></tr>
+
+<tr><td>U11</td><td>Which trimpot (VR1&ndash;VR8) does what</td><td>Unknown. 4 per axis: 1 + 3 on the X side, 3 + 1 on the Y side</td><td>Don't touch. If tuning is ever needed, ask the seller for the sheet first</td><td><span class="tag later">can wait</span></td></tr>
+
+<tr><td>U12</td><td>R1 (0.1 ohm) and D1 positions near JX</td><td>R2 seen near JY; R1 assumed to mirror it</td><td>Close-up photo of the X side</td><td><span class="tag later">can wait</span></td></tr>
+
+<tr><td>U13</td><td>JY wire colours 2 and 6</td><td>Hidden behind the cable; assumed white like JX</td><td>One photo of JY from straight above</td><td><span class="tag later">can wait</span></td></tr>
+
+<tr><td>U14</td><td>Is the galvo cable straight 1:1 through the heat-shrink splice?</td><td>Assumed, because both ends show the same order</td><td>Continuity end to end, power off (only if U2 is ever done)</td><td><span class="tag later">can wait</span></td></tr>
+
+<tr><td>U15</td><td>PSU O1, O2, O4, O5: which 2 pins are fitted and what rail they carry</td><td>Unknown</td><td>Don't use them. If needed: PSU alone, meter each pin against O3's middle pin</td><td><span class="tag block">before power</span></td></tr>
+
+<tr><td>U16</td><td>PSU O3/O6 pin order</td><td>Assumed -15 V / 0 V / +15 V from the silkscreen beside the other rows</td><td>PSU alone, nothing connected: black probe on the middle pin, red on each outer pin</td><td><span class="tag block">before power</span></td></tr>
+
+<tr><td>U17</td><td>Connector series and pitch (PSU outputs, driver J1/J2, galvo plugs)</td><td>Look like JST-style. PH (2.0 mm) or XH (2.5 mm) not known</td><td>Calipers across the outer pins, divided by (pins - 1). Or match an existing lead</td><td><span class="tag soon">before buying</span></td></tr>
+
+<tr><td>U18</td><td>Mirror angle at &plusmn;5 V input</td><td>Unknown; set by the driver trimpots</td><td>First test at <code>--size 0.2</code>, then measure the spot movement on a target</td><td><span class="tag later">can wait</span></td></tr>
+
+<tr><td>U19</td><td>Driver power-up behaviour with no input (does it centre?)</td><td>Unknown</td><td>First power-up with J2 unplugged, no laser, watching the mirrors</td><td><span class="tag later">can wait</span></td></tr>
+</table>
+</div>
+
+<h2>Photos that would settle most of this</h2>
+<ol>
+<li>Each driver connector (J1, J2, J4, JX, JY) from straight above, close, with the board's silkscreen readable.</li>
+<li>Markings of U1&ndash;U5, Q1&ndash;Q4: close, phone flash at an angle so the laser-etched text shows.</li>
+<li>The PSU output block from straight above, plus any silkscreen beside the O3/O6 column.</li>
+<li>Send them as files ("document" in WhatsApp), not as photos, so they keep full resolution.</li>
+</ol>
+
+<h2>Diagrams</h2>
+<p class="sub">Click one to open it full size. The SVG files are in <code>docs/diagrams/</code>. The pins you wire yourself (MCP4922, TL084, Nano, driver J1/J2, PSU O3/O6) are on the <a href="wiring.html">wiring page</a>.</p>
+<div class="figs">
+<a href="diagrams/board_driver_map.svg"><img src="diagrams/board_driver_map.svg" alt="Driver board top view with every connector's pinout"></a>
+<a href="diagrams/board_driver_parts.svg"><img src="diagrams/board_driver_parts.svg" alt="Pinouts of the chips, transistors, trimpots, resistors and capacitors on the driver board"></a>
+<a href="diagrams/board_galvo_cable.svg"><img src="diagrams/board_galvo_cable.svg" alt="The 7-wire galvo cable"></a>
+<a href="diagrams/board_psu.svg"><img src="diagrams/board_psu.svg" alt="TF-DP35 power supply connectors"></a>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="940" viewBox="0 0 1400 940" font-family="'DejaVu Sans Mono','Liberation Mono',Menlo,Consolas,monospace" xml:space="preserve" style="white-space:pre">
+<title>TF-DP35 power supply connectors</title>
+<desc>Connectors of the TF-DP35 +/-15 V power supply and which outputs are safe to use.</desc>
+<rect x="0" y="0" width="1400" height="940" fill="#ffffff"/>
+<text x="40" y="42" font-size="20" text-anchor="start" fill="#1f2328" font-weight="bold">Power supply TF-DP35 (V3.0) - connectors</text>
+<text x="40" y="66" font-size="12" text-anchor="start" fill="#57606a">Top view as in photo P12: DC outputs at the top, mains input at the bottom, metal bracket on the left. Not to scale.</text>
+<rect x="160" y="120" width="40" height="700" rx="3" fill="#dcdfe3" stroke="#8c959f" stroke-width="1.4"/>
+<rect x="200" y="120" width="540" height="700" rx="3" fill="#fbf3dc" stroke="#a08a4a" stroke-width="2"/>
+<rect x="202" y="520" width="536" height="298" rx="0" fill="#fde2df" stroke="none" stroke-width="0"/>
+<line x1="200" y1="520" x2="740" y2="520" stroke="#c62828" stroke-width="1.6" stroke-dasharray="8 5" stroke-linecap="round"/>
+<text x="730" y="510" font-size="11" text-anchor="end" fill="#c62828">isolation barrier (T1 / PC1)</text>
+<text x="220" y="548" font-size="12" text-anchor="start" fill="#c62828" font-weight="bold">PRIMARY: 230 VAC and ~325 VDC - never touch when plugged in</text>
+<text x="220" y="500" font-size="12" text-anchor="start" fill="#1a7f37" font-weight="bold">SECONDARY: +/-15 V</text>
+<rect x="260" y="140" width="112" height="58" rx="3" fill="#ffffff" stroke="#9a5b00" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="316" y="158" font-size="11" text-anchor="middle" fill="#9a5b00" font-weight="bold">O1 2 pins</text>
+<circle cx="286" cy="180" r="6" fill="#ffffff" stroke="#9a5b00" stroke-width="1" stroke-dasharray="2 2"/>
+<circle cx="316" cy="180" r="6" fill="#ffffff" stroke="#9a5b00" stroke-width="1" stroke-dasharray="2 2"/>
+<circle cx="346" cy="180" r="6" fill="#ffffff" stroke="#9a5b00" stroke-width="1" stroke-dasharray="2 2"/>
+<rect x="390" y="140" width="112" height="58" rx="3" fill="#ffffff" stroke="#9a5b00" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="446" y="158" font-size="11" text-anchor="middle" fill="#9a5b00" font-weight="bold">O2 2 pins</text>
+<circle cx="416" cy="180" r="6" fill="#ffffff" stroke="#9a5b00" stroke-width="1" stroke-dasharray="2 2"/>
+<circle cx="446" cy="180" r="6" fill="#ffffff" stroke="#9a5b00" stroke-width="1" stroke-dasharray="2 2"/>
+<circle cx="476" cy="180" r="6" fill="#ffffff" stroke="#9a5b00" stroke-width="1" stroke-dasharray="2 2"/>
+<rect x="520" y="140" width="112" height="58" rx="3" fill="#ffffff" stroke="#1f2328" stroke-width="1.6"/>
+<text x="576" y="158" font-size="11" text-anchor="middle" fill="#1a7f37" font-weight="bold">O3 3 pins</text>
+<circle cx="546" cy="180" r="6" fill="#b0b7c0" stroke="#57606a" stroke-width="1"/>
+<circle cx="576" cy="180" r="6" fill="#b0b7c0" stroke="#57606a" stroke-width="1"/>
+<circle cx="606" cy="180" r="6" fill="#b0b7c0" stroke="#57606a" stroke-width="1"/>
+<rect x="260" y="206" width="112" height="58" rx="3" fill="#ffffff" stroke="#9a5b00" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="316" y="224" font-size="11" text-anchor="middle" fill="#9a5b00" font-weight="bold">O4 2 pins</text>
+<circle cx="286" cy="246" r="6" fill="#ffffff" stroke="#9a5b00" stroke-width="1" stroke-dasharray="2 2"/>
+<circle cx="316" cy="246" r="6" fill="#ffffff" stroke="#9a5b00" stroke-width="1" stroke-dasharray="2 2"/>
+<circle cx="346" cy="246" r="6" fill="#ffffff" stroke="#9a5b00" stroke-width="1" stroke-dasharray="2 2"/>
+<rect x="390" y="206" width="112" height="58" rx="3" fill="#ffffff" stroke="#9a5b00" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="446" y="224" font-size="11" text-anchor="middle" fill="#9a5b00" font-weight="bold">O5 2 pins</text>
+<circle cx="416" cy="246" r="6" fill="#ffffff" stroke="#9a5b00" stroke-width="1" stroke-dasharray="2 2"/>
+<circle cx="446" cy="246" r="6" fill="#ffffff" stroke="#9a5b00" stroke-width="1" stroke-dasharray="2 2"/>
+<circle cx="476" cy="246" r="6" fill="#ffffff" stroke="#9a5b00" stroke-width="1" stroke-dasharray="2 2"/>
+<rect x="520" y="206" width="112" height="58" rx="3" fill="#ffffff" stroke="#1f2328" stroke-width="1.6"/>
+<text x="576" y="224" font-size="11" text-anchor="middle" fill="#1a7f37" font-weight="bold">O6 3 pins</text>
+<circle cx="546" cy="246" r="6" fill="#b0b7c0" stroke="#57606a" stroke-width="1"/>
+<circle cx="576" cy="246" r="6" fill="#b0b7c0" stroke="#57606a" stroke-width="1"/>
+<circle cx="606" cy="246" r="6" fill="#b0b7c0" stroke="#57606a" stroke-width="1"/>
+<text x="316" y="290" font-size="13" text-anchor="middle" fill="#9a5b00" font-weight="bold">-</text>
+<text x="346" y="290" font-size="11" text-anchor="middle" fill="#9a5b00" font-weight="bold">GND</text>
+<text x="376" y="290" font-size="13" text-anchor="middle" fill="#9a5b00" font-weight="bold">+</text>
+<text x="410" y="290" font-size="11" text-anchor="start" fill="#9a5b00">&lt;- silkscreen order next to the 2-pin rows</text>
+<text x="576" y="314" font-size="11" text-anchor="middle" fill="#9a5b00">assumed same order for O3/O6</text>
+<circle cx="680" cy="170" r="9" fill="#3fb950" stroke="#1a7f37" stroke-width="1.4"/>
+<text x="680" y="196" font-size="11" text-anchor="middle" fill="#1f2328">LED1</text>
+<rect x="300" y="360" width="180" height="80" rx="3" fill="#f2e05a" stroke="#a08a4a" stroke-width="1.4"/>
+<text x="390" y="405" font-size="11" text-anchor="middle" fill="#1f2328">T1 transformer</text>
+<rect x="520" y="380" width="50" height="30" rx="3" fill="#30363d" stroke="#30363d" stroke-width="1.4"/>
+<text x="545" y="400" font-size="11" text-anchor="middle" fill="#ffffff">PC1</text>
+<circle cx="300" cy="640" r="50" fill="#8b4a3c" stroke="#5a2e24" stroke-width="1.4"/>
+<text x="300" y="645" font-size="12" text-anchor="middle" fill="#ffffff" font-weight="bold">C1</text>
+<text x="300" y="710" font-size="11" text-anchor="middle" fill="#c62828">stays charged</text>
+<text x="300" y="726" font-size="11" text-anchor="middle" fill="#c62828">after unplugging</text>
+<rect x="420" y="650" width="80" height="26" rx="3" fill="#30363d" stroke="#30363d" stroke-width="1.4"/>
+<text x="460" y="667" font-size="11" text-anchor="middle" fill="#ffffff">F1 T2.5A</text>
+<rect x="560" y="740" width="110" height="52" rx="3" fill="#ffffff" stroke="#1f2328" stroke-width="1.6"/>
+<circle cx="590" cy="766" r="6" fill="#b0b7c0" stroke="#57606a" stroke-width="1"/>
+<circle cx="640" cy="766" r="6" fill="#b0b7c0" stroke="#57606a" stroke-width="1"/>
+<text x="615" y="730" font-size="11" text-anchor="middle" fill="#1f2328" font-weight="bold">AC IN 100-240V</text>
+<text x="615" y="808" font-size="11" text-anchor="middle" fill="#9a5b00">L / N (either way)</text>
+<text x="800" y="150" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold">DC outputs (6 white 3-position housings)</text>
+<text x="800" y="188" font-size="12" text-anchor="start" fill="#1a7f37" font-weight="bold">O3 and O6 - the column next to LED1</text>
+<text x="800" y="207" font-size="12" text-anchor="start" fill="#1a7f37">&#160;&#160;all&#160;3&#160;pins&#160;fitted&#160;(photos&#160;P13,&#160;P14)</text>
+<text x="800" y="226" font-size="12" text-anchor="start" fill="#9a5b00">&#160;&#160;left&#160;&#160;&#160;&#160;-15&#160;V&#160;&#160;&#160;assumed&#160;from&#160;silkscreen</text>
+<text x="800" y="245" font-size="12" text-anchor="start" fill="#9a5b00">&#160;&#160;middle&#160;&#160;0&#160;V&#160;&#160;&#160;&#160;&#160;assumed</text>
+<text x="800" y="264" font-size="12" text-anchor="start" fill="#9a5b00">&#160;&#160;right&#160;&#160;&#160;+15&#160;V&#160;&#160;&#160;assumed</text>
+<text x="800" y="283" font-size="12" text-anchor="start" fill="#1f2328">&#160;&#160;-&gt;&#160;use&#160;these&#160;two:&#160;one&#160;for&#160;driver&#160;J1,</text>
+<text x="800" y="302" font-size="12" text-anchor="start" fill="#1f2328">&#160;&#160;&#160;&#160;&#160;one&#160;for&#160;the&#160;interface&#160;board&#160;TL084.</text>
+<text x="800" y="340" font-size="12" text-anchor="start" fill="#9a5b00" font-weight="bold">O1, O2, O4, O5 - only 2 of 3 pins fitted</text>
+<text x="800" y="359" font-size="12" text-anchor="start" fill="#c62828">&#160;&#160;Which&#160;2&#160;positions,&#160;and&#160;which&#160;rail&#160;they</text>
+<text x="800" y="378" font-size="12" text-anchor="start" fill="#c62828">&#160;&#160;carry,&#160;is&#160;UNKNOWN.&#160;Don't&#160;use&#160;until</text>
+<text x="800" y="397" font-size="12" text-anchor="start" fill="#c62828">&#160;&#160;measured.</text>
+<text x="800" y="435" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold">AC input - white 2-pin, 'AC100-240V'</text>
+<text x="800" y="454" font-size="12" text-anchor="start" fill="#1f2328">&#160;&#160;Live&#160;and&#160;Neutral.&#160;There&#160;is&#160;no&#160;earth&#160;pin:</text>
+<text x="800" y="473" font-size="12" text-anchor="start" fill="#1f2328">&#160;&#160;earth&#160;the&#160;bracket&#160;with&#160;a&#160;ring&#160;terminal.</text>
+<text x="800" y="511" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold">Ratings (label, photo P15)</text>
+<text x="800" y="530" font-size="12" text-anchor="start" fill="#1a7f37">&#160;&#160;V1&#160;+15&#160;V&#160;2.2&#160;A&#160;&#160;&#160;&#160;&#160;V2&#160;-15&#160;V&#160;0.8&#160;A</text>
+<text x="800" y="549" font-size="12" text-anchor="start" fill="#1a7f37">&#160;&#160;Input&#160;100-240&#160;VAC,&#160;47/60&#160;Hz</text>
+<text x="800" y="587" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold">Check before first use</text>
+<text x="800" y="606" font-size="12" text-anchor="start" fill="#1f2328">&#160;&#160;PSU&#160;alone,&#160;nothing&#160;plugged&#160;in:&#160;meter</text>
+<text x="800" y="625" font-size="12" text-anchor="start" fill="#1f2328">&#160;&#160;black&#160;on&#160;the&#160;middle&#160;pin&#160;of&#160;O3,&#160;red&#160;on</text>
+<text x="800" y="644" font-size="12" text-anchor="start" fill="#1f2328">&#160;&#160;each&#160;outer&#160;pin.&#160;Expect&#160;-15&#160;V&#160;and&#160;+15&#160;V.</text>
+<text x="800" y="663" font-size="12" text-anchor="start" fill="#1f2328">&#160;&#160;Repeat&#160;on&#160;O6.</text>
+<text x="800" y="702" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold">Legend</text>
+<rect x="800" y="712" width="14" height="12" rx="2" fill="#1a7f37" stroke="#1a7f37" stroke-width="1.4"/>
+<text x="822" y="722" font-size="11" text-anchor="start" fill="#1f2328">seen clearly in the photos, measured, or datasheet</text>
+<rect x="800" y="730" width="14" height="12" rx="2" fill="#9a5b00" stroke="#9a5b00" stroke-width="1.4"/>
+<text x="822" y="740" font-size="11" text-anchor="start" fill="#1f2328">seller's label or our assumption - verify with a meter</text>
+<rect x="800" y="748" width="14" height="12" rx="2" fill="#c62828" stroke="#c62828" stroke-width="1.4"/>
+<text x="822" y="758" font-size="11" text-anchor="start" fill="#1f2328">unknown - measure before relying on it</text>
+<rect x="800" y="766" width="14" height="12" rx="2" fill="none" stroke="#1f2328" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="822" y="776" font-size="11" text-anchor="start" fill="#1f2328">dashed outline = part identity not verified</text>
+</svg>

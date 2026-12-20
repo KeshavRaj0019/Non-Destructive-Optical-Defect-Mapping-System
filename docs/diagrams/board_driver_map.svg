@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="940" viewBox="0 0 1500 940" font-family="'DejaVu Sans Mono','Liberation Mono',Menlo,Consolas,monospace" xml:space="preserve" style="white-space:pre">
+<title>Galvo driver board - connector map</title>
+<desc>Top view of the galvo driver board with every connector and its pinout.</desc>
+<rect x="0" y="0" width="1500" height="940" fill="#ffffff"/>
+<text x="40" y="42" font-size="20" text-anchor="start" fill="#1f2328" font-weight="bold">Galvo driver board (purple) - top view and connector pinouts</text>
+<text x="40" y="66" font-size="12" text-anchor="start" fill="#57606a">Front edge = trimpots, at the bottom. Drawn from photos P01-P03 in docs/photos. Positions approximate, not to scale.</text>
+<rect x="80" y="120" width="740" height="44" rx="3" fill="#dcdfe3" stroke="#8c959f" stroke-width="1.4"/>
+<text x="450" y="147" font-size="12" text-anchor="middle" fill="#57606a">aluminium bracket = heatsink (BACK edge)</text>
+<rect x="80" y="170" width="740" height="520" rx="3" fill="#f4eefb" stroke="#6b3fa0" stroke-width="2"/>
+<text x="450" y="714" font-size="12" text-anchor="middle" fill="#57606a">FRONT edge (trimpots toward you)</text>
+<rect x="96" y="126" width="70" height="32" rx="3" fill="#30363d" stroke="#30363d" stroke-width="1.4"/>
+<text x="131" y="147" font-size="12" text-anchor="middle" fill="#ffffff" font-weight="bold">Q1</text>
+<rect x="734" y="126" width="70" height="32" rx="3" fill="#30363d" stroke="#30363d" stroke-width="1.4"/>
+<text x="769" y="147" font-size="12" text-anchor="middle" fill="#ffffff" font-weight="bold">Q2</text>
+<circle cx="300" cy="214" r="26" fill="#eef7f0" stroke="#2d6a4f" stroke-width="1.4"/>
+<text x="300" y="218" font-size="12" text-anchor="middle" fill="#1f2328">C1</text>
+<circle cx="370" cy="214" r="26" fill="#eef7f0" stroke="#2d6a4f" stroke-width="1.4"/>
+<text x="370" y="218" font-size="12" text-anchor="middle" fill="#1f2328">C2</text>
+<rect x="470" y="188" width="100" height="36" rx="3" fill="#fde2df" stroke="#d32f2f" stroke-width="1.8"/>
+<circle cx="488" cy="206" r="5" fill="#b0b7c0" stroke="#57606a" stroke-width="1"/>
+<text x="488" y="240" font-size="11" text-anchor="middle" fill="#9a5b00" font-weight="bold">+15</text>
+<circle cx="520" cy="206" r="5" fill="#b0b7c0" stroke="#57606a" stroke-width="1"/>
+<text x="520" y="240" font-size="11" text-anchor="middle" fill="#1a7f37" font-weight="bold">0V</text>
+<circle cx="552" cy="206" r="5" fill="#b0b7c0" stroke="#57606a" stroke-width="1"/>
+<text x="552" y="240" font-size="11" text-anchor="middle" fill="#9a5b00" font-weight="bold">-15</text>
+<text x="580" y="211" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold">J1 power in (red)</text>
+<rect x="470" y="252" width="100" height="32" rx="3" fill="#ffffff" stroke="#1f2328" stroke-width="1.4"/>
+<circle cx="488" cy="268" r="5" fill="#b0b7c0" stroke="#57606a" stroke-width="1"/>
+<text x="488" y="300" font-size="11" text-anchor="middle" fill="#9a5b00" font-weight="bold">PY</text>
+<circle cx="520" cy="268" r="5" fill="#b0b7c0" stroke="#57606a" stroke-width="1"/>
+<text x="520" y="300" font-size="11" text-anchor="middle" fill="#1a7f37" font-weight="bold">G</text>
+<circle cx="552" cy="268" r="5" fill="#b0b7c0" stroke="#57606a" stroke-width="1"/>
+<text x="552" y="300" font-size="11" text-anchor="middle" fill="#9a5b00" font-weight="bold">PX</text>
+<text x="580" y="273" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold">J4 position out</text>
+<rect x="150" y="330" width="70" height="44" rx="3" fill="#30363d" stroke="#30363d" stroke-width="1.4"/>
+<text x="185" y="356" font-size="12" text-anchor="middle" fill="#ffffff" font-weight="bold">U1</text>
+<rect x="240" y="330" width="70" height="44" rx="3" fill="#30363d" stroke="#30363d" stroke-width="1.4"/>
+<text x="275" y="356" font-size="12" text-anchor="middle" fill="#ffffff" font-weight="bold">U2</text>
+<rect x="600" y="330" width="70" height="44" rx="3" fill="#30363d" stroke="#30363d" stroke-width="1.4"/>
+<text x="635" y="356" font-size="12" text-anchor="middle" fill="#ffffff" font-weight="bold">U3</text>
+<rect x="690" y="330" width="70" height="44" rx="3" fill="#30363d" stroke="#30363d" stroke-width="1.4"/>
+<text x="725" y="356" font-size="12" text-anchor="middle" fill="#ffffff" font-weight="bold">U4</text>
+<text x="445" y="389" font-size="11" text-anchor="middle" fill="#57606a">U1-U4: SOIC-14</text>
+<rect x="470" y="436" width="60" height="36" rx="3" fill="#30363d" stroke="#30363d" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="500" y="458" font-size="12" text-anchor="middle" fill="#ffffff" font-weight="bold">U5</text>
+<text x="538" y="459" font-size="11" text-anchor="start" fill="#9a5b00">SOP-8 (pos. approx.)</text>
+<rect x="640" y="236" width="44" height="20" rx="3" fill="#30363d" stroke="#30363d" stroke-width="1.4"/>
+<text x="662" y="250" font-size="11" text-anchor="middle" fill="#ffffff">R2</text>
+<rect x="150" y="470" width="44" height="20" rx="3" fill="#30363d" stroke="#30363d" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="172" y="484" font-size="11" text-anchor="middle" fill="#ffffff">R1</text>
+<rect x="130" y="424" width="34" height="26" rx="12" fill="#30363d" stroke="#30363d" stroke-width="1.4"/>
+<text x="147" y="441" font-size="11" text-anchor="middle" fill="#ffffff">Q3</text>
+<rect x="742" y="424" width="34" height="26" rx="12" fill="#30363d" stroke="#30363d" stroke-width="1.4"/>
+<text x="759" y="441" font-size="11" text-anchor="middle" fill="#ffffff">Q4</text>
+<rect x="150" y="520" width="30" height="12" rx="5" fill="#f08c2e" stroke="#b35900" stroke-width="1.4"/>
+<text x="188" y="530" font-size="11" text-anchor="start" fill="#1f2328">D1</text>
+<rect x="82" y="196" width="34" height="208" rx="3" fill="#ffffff" stroke="#1f2328" stroke-width="1.6"/>
+<circle cx="99" cy="214" r="7" fill="#d32f2f" stroke="#57606a" stroke-width="1.2"/>
+<text x="74" y="218" font-size="11" text-anchor="end" fill="#1f2328">red</text>
+<text x="124" y="218" font-size="11" text-anchor="start" fill="#57606a">1</text>
+<circle cx="99" cy="242" r="7" fill="#e8e8e8" stroke="#57606a" stroke-width="1.2"/>
+<text x="74" y="246" font-size="11" text-anchor="end" fill="#1f2328">white</text>
+<text x="124" y="246" font-size="11" text-anchor="start" fill="#57606a">2</text>
+<circle cx="99" cy="270" r="7" fill="#222222" stroke="#57606a" stroke-width="1.2"/>
+<text x="74" y="274" font-size="11" text-anchor="end" fill="#1f2328">black</text>
+<text x="124" y="274" font-size="11" text-anchor="start" fill="#57606a">3</text>
+<circle cx="99" cy="298" r="7" fill="#222222" stroke="#57606a" stroke-width="1.2"/>
+<text x="74" y="302" font-size="11" text-anchor="end" fill="#1f2328">black</text>
+<text x="124" y="302" font-size="11" text-anchor="start" fill="#57606a">4</text>
+<circle cx="99" cy="326" r="7" fill="#f2c200" stroke="#57606a" stroke-width="1.2"/>
+<text x="74" y="330" font-size="11" text-anchor="end" fill="#1f2328">yellow</text>
+<text x="124" y="330" font-size="11" text-anchor="start" fill="#57606a">5</text>
+<circle cx="99" cy="354" r="7" fill="#e8e8e8" stroke="#57606a" stroke-width="1.2"/>
+<text x="74" y="358" font-size="11" text-anchor="end" fill="#1f2328">white</text>
+<text x="124" y="358" font-size="11" text-anchor="start" fill="#57606a">6</text>
+<circle cx="99" cy="382" r="7" fill="#d32f2f" stroke="#57606a" stroke-width="1.2"/>
+<text x="74" y="386" font-size="11" text-anchor="end" fill="#1f2328">red</text>
+<text x="124" y="386" font-size="11" text-anchor="start" fill="#57606a">7</text>
+<rect x="784" y="196" width="34" height="208" rx="3" fill="#ffffff" stroke="#1f2328" stroke-width="1.6"/>
+<circle cx="801" cy="214" r="7" fill="#d32f2f" stroke="#57606a" stroke-width="1.2"/>
+<text x="826" y="218" font-size="11" text-anchor="start" fill="#1f2328">red</text>
+<text x="776" y="218" font-size="11" text-anchor="end" fill="#57606a">1</text>
+<circle cx="801" cy="242" r="7" fill="#ffffff" stroke="#c62828" stroke-width="1.2" stroke-dasharray="3 2"/>
+<text x="826" y="246" font-size="11" text-anchor="start" fill="#c62828">white?</text>
+<text x="776" y="246" font-size="11" text-anchor="end" fill="#57606a">2</text>
+<circle cx="801" cy="270" r="7" fill="#222222" stroke="#57606a" stroke-width="1.2"/>
+<text x="826" y="274" font-size="11" text-anchor="start" fill="#1f2328">black</text>
+<text x="776" y="274" font-size="11" text-anchor="end" fill="#57606a">3</text>
+<circle cx="801" cy="298" r="7" fill="#222222" stroke="#57606a" stroke-width="1.2"/>
+<text x="826" y="302" font-size="11" text-anchor="start" fill="#1f2328">black</text>
+<text x="776" y="302" font-size="11" text-anchor="end" fill="#57606a">4</text>
+<circle cx="801" cy="326" r="7" fill="#f2c200" stroke="#57606a" stroke-width="1.2"/>
+<text x="826" y="330" font-size="11" text-anchor="start" fill="#1f2328">yellow</text>
+<text x="776" y="330" font-size="11" text-anchor="end" fill="#57606a">5</text>
+<circle cx="801" cy="354" r="7" fill="#ffffff" stroke="#c62828" stroke-width="1.2" stroke-dasharray="3 2"/>
+<text x="826" y="358" font-size="11" text-anchor="start" fill="#c62828">white?</text>
+<text x="776" y="358" font-size="11" text-anchor="end" fill="#57606a">6</text>
+<circle cx="801" cy="382" r="7" fill="#d32f2f" stroke="#57606a" stroke-width="1.2"/>
+<text x="826" y="386" font-size="11" text-anchor="start" fill="#1f2328">red</text>
+<text x="776" y="386" font-size="11" text-anchor="end" fill="#57606a">7</text>
+<text x="140" y="214" font-size="16" text-anchor="start" fill="#6b3fa0" font-weight="bold">X</text>
+<text x="150" y="236" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold">JX</text>
+<text x="756" y="214" font-size="16" text-anchor="end" fill="#6b3fa0" font-weight="bold">Y</text>
+<text x="752" y="236" font-size="12" text-anchor="end" fill="#1f2328" font-weight="bold">JY</text>
+<rect x="96" y="590" width="46" height="70" rx="3" fill="#2f80ed" stroke="#1b5fb8" stroke-width="1.4"/>
+<circle cx="119" cy="608" r="7" fill="#d4a017" stroke="#8a6a0a" stroke-width="1"/>
+<text x="119" y="646" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="bold">VR1</text>
+<rect x="190" y="590" width="46" height="70" rx="3" fill="#2f80ed" stroke="#1b5fb8" stroke-width="1.4"/>
+<circle cx="213" cy="608" r="7" fill="#d4a017" stroke="#8a6a0a" stroke-width="1"/>
+<text x="213" y="646" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="bold">VR2</text>
+<rect x="242" y="590" width="46" height="70" rx="3" fill="#2f80ed" stroke="#1b5fb8" stroke-width="1.4"/>
+<circle cx="265" cy="608" r="7" fill="#d4a017" stroke="#8a6a0a" stroke-width="1"/>
+<text x="265" y="646" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="bold">VR3</text>
+<rect x="294" y="590" width="46" height="70" rx="3" fill="#2f80ed" stroke="#1b5fb8" stroke-width="1.4"/>
+<circle cx="317" cy="608" r="7" fill="#d4a017" stroke="#8a6a0a" stroke-width="1"/>
+<text x="317" y="646" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="bold">VR4</text>
+<rect x="560" y="590" width="46" height="70" rx="3" fill="#2f80ed" stroke="#1b5fb8" stroke-width="1.4"/>
+<circle cx="583" cy="608" r="7" fill="#d4a017" stroke="#8a6a0a" stroke-width="1"/>
+<text x="583" y="646" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="bold">VR5</text>
+<rect x="612" y="590" width="46" height="70" rx="3" fill="#2f80ed" stroke="#1b5fb8" stroke-width="1.4"/>
+<circle cx="635" cy="608" r="7" fill="#d4a017" stroke="#8a6a0a" stroke-width="1"/>
+<text x="635" y="646" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="bold">VR6</text>
+<rect x="664" y="590" width="46" height="70" rx="3" fill="#2f80ed" stroke="#1b5fb8" stroke-width="1.4"/>
+<circle cx="687" cy="608" r="7" fill="#d4a017" stroke="#8a6a0a" stroke-width="1"/>
+<text x="687" y="646" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="bold">VR7</text>
+<rect x="752" y="590" width="46" height="70" rx="3" fill="#2f80ed" stroke="#1b5fb8" stroke-width="1.4"/>
+<circle cx="775" cy="608" r="7" fill="#d4a017" stroke="#8a6a0a" stroke-width="1"/>
+<text x="775" y="646" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="bold">VR8</text>
+<rect x="432" y="566" width="36" height="100" rx="3" fill="#ffffff" stroke="#1f2328" stroke-width="1.6"/>
+<circle cx="450" cy="586" r="5" fill="#b0b7c0" stroke="#57606a" stroke-width="1"/>
+<text x="478" y="590" font-size="12" text-anchor="start" fill="#9a5b00" font-weight="bold">Y</text>
+<circle cx="450" cy="616" r="5" fill="#b0b7c0" stroke="#57606a" stroke-width="1"/>
+<text x="478" y="620" font-size="12" text-anchor="start" fill="#9a5b00" font-weight="bold">G</text>
+<circle cx="450" cy="646" r="5" fill="#b0b7c0" stroke="#57606a" stroke-width="1"/>
+<text x="478" y="650" font-size="12" text-anchor="start" fill="#9a5b00" font-weight="bold">X</text>
+<text x="410" y="600" font-size="12" text-anchor="end" fill="#1f2328" font-weight="bold">J2</text>
+<text x="410" y="616" font-size="11" text-anchor="end" fill="#1f2328">signal</text>
+<text x="410" y="631" font-size="11" text-anchor="end" fill="#1f2328">in</text>
+<text x="450" y="683" font-size="11" text-anchor="middle" fill="#9a5b00">back: Y / middle: G / front: X</text>
+<text x="80" y="750" font-size="12" text-anchor="start" fill="#1f2328">Q1,Q2&#160;TO-220&#160;power&#160;stages&#160;on&#160;the&#160;bracket&#160;&#160;&#160;C1,C2&#160;bulk&#160;electrolytics&#160;&#160;&#160;U1-U4&#160;SOIC-14&#160;&#160;&#160;U5&#160;SOP-8</text>
+<text x="80" y="769" font-size="12" text-anchor="start" fill="#1f2328">Q3,Q4&#160;TO-92&#160;next&#160;to&#160;each&#160;galvo&#160;plug&#160;&#160;&#160;R1,R2&#160;'R100'&#160;=&#160;0.1&#160;ohm&#160;sense&#160;&#160;&#160;VR1-VR8&#160;'W103'&#160;10&#160;kohm&#160;trimpots</text>
+<text x="80" y="788" font-size="12" text-anchor="start" fill="#1f2328">D1&#160;orange&#160;glass&#160;diode&#160;(front-left)&#160;&#160;&#160;R1&#160;and&#160;U5&#160;positions&#160;are&#160;approximate&#160;(dashed).</text>
+<text x="80" y="830" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold">Legend</text>
+<rect x="80" y="840" width="14" height="12" rx="2" fill="#1a7f37" stroke="#1a7f37" stroke-width="1.4"/>
+<text x="102" y="850" font-size="11" text-anchor="start" fill="#1f2328">seen clearly in the photos, measured, or datasheet</text>
+<rect x="80" y="858" width="14" height="12" rx="2" fill="#9a5b00" stroke="#9a5b00" stroke-width="1.4"/>
+<text x="102" y="868" font-size="11" text-anchor="start" fill="#1f2328">seller's label or our assumption - verify with a meter</text>
+<rect x="80" y="876" width="14" height="12" rx="2" fill="#c62828" stroke="#c62828" stroke-width="1.4"/>
+<text x="102" y="886" font-size="11" text-anchor="start" fill="#1f2328">unknown - measure before relying on it</text>
+<rect x="80" y="894" width="14" height="12" rx="2" fill="none" stroke="#1f2328" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="102" y="904" font-size="11" text-anchor="start" fill="#1f2328">dashed outline = part identity not verified</text>
+<text x="880" y="190" font-size="16" text-anchor="start" fill="#1f2328" font-weight="bold">Connector pinouts</text>
+<text x="880" y="220" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold">J1&#160;&#160;POWER&#160;IN&#160;-&#160;red&#160;3-pin&#160;housing</text>
+<text x="880" y="239" font-size="12" text-anchor="start" fill="#9a5b00">&#160;&#160;left&#160;&#160;&#160;&#160;Vin+&#160;&#160;&#160;+15&#160;V&#160;&#160;&#160;seller's&#160;label</text>
+<text x="880" y="258" font-size="12" text-anchor="start" fill="#1a7f37">&#160;&#160;middle&#160;&#160;GND&#160;&#160;&#160;&#160;0&#160;V&#160;&#160;&#160;&#160;&#160;measured&#160;=&#160;J4&#160;G</text>
+<text x="880" y="277" font-size="12" text-anchor="start" fill="#9a5b00">&#160;&#160;right&#160;&#160;&#160;-Vin&#160;&#160;&#160;-15&#160;V&#160;&#160;&#160;seller's&#160;label</text>
+<text x="880" y="296" font-size="12" text-anchor="start" fill="#57606a">&#160;&#160;left/right&#160;as&#160;seen&#160;from&#160;the&#160;front.</text>
+<text x="880" y="334" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold">J2&#160;&#160;XY&#160;SIGNAL&#160;IN&#160;-&#160;white&#160;3-pin,&#160;vertical</text>
+<text x="880" y="353" font-size="12" text-anchor="start" fill="#9a5b00">&#160;&#160;back&#160;&#160;&#160;&#160;Y&#160;&#160;&#160;+/-5&#160;V&#160;&#160;&#160;&#160;seller's&#160;label</text>
+<text x="880" y="372" font-size="12" text-anchor="start" fill="#9a5b00">&#160;&#160;middle&#160;&#160;G&#160;&#160;&#160;0&#160;V&#160;&#160;&#160;&#160;&#160;&#160;&#160;seller's&#160;label</text>
+<text x="880" y="391" font-size="12" text-anchor="start" fill="#9a5b00">&#160;&#160;front&#160;&#160;&#160;X&#160;&#160;&#160;+/-5&#160;V&#160;&#160;&#160;&#160;seller's&#160;label</text>
+<text x="880" y="410" font-size="12" text-anchor="start" fill="#57606a">&#160;&#160;3&#160;pins&#160;seen&#160;in&#160;photos&#160;P01,&#160;P03.&#160;Single-ended,</text>
+<text x="880" y="429" font-size="12" text-anchor="start" fill="#57606a">&#160;&#160;about&#160;100&#160;kohm&#160;input&#160;(seller).</text>
+<text x="880" y="467" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold">J4&#160;&#160;POSITION&#160;OUT&#160;-&#160;white&#160;3-pin,&#160;horizontal</text>
+<text x="880" y="486" font-size="12" text-anchor="start" fill="#9a5b00">&#160;&#160;left&#160;PY&#160;/&#160;middle&#160;G&#160;/&#160;right&#160;PX&#160;&#160;seller's&#160;label</text>
+<text x="880" y="505" font-size="12" text-anchor="start" fill="#1a7f37">&#160;&#160;middle&#160;G&#160;=&#160;J1&#160;middle:&#160;shorted&#160;(meter,&#160;17&#160;Dec)</text>
+<text x="880" y="524" font-size="12" text-anchor="start" fill="#57606a">&#160;&#160;Mirror&#160;feedback,&#160;about&#160;1&#160;kohm.&#160;Leave&#160;it</text>
+<text x="880" y="543" font-size="12" text-anchor="start" fill="#57606a">&#160;&#160;unconnected;&#160;never&#160;feed&#160;power&#160;into&#160;it.</text>
+<text x="880" y="581" font-size="12" text-anchor="start" fill="#1f2328" font-weight="bold">JX,&#160;JY&#160;&#160;GALVO&#160;-&#160;white&#160;7-pin&#160;(not&#160;6-pin)</text>
+<text x="880" y="600" font-size="12" text-anchor="start" fill="#1f2328">&#160;&#160;Numbered&#160;1-7&#160;from&#160;the&#160;back&#160;(bracket)&#160;end:</text>
+<text x="880" y="619" font-size="12" text-anchor="start" fill="#1f2328">&#160;&#160;1&#160;red&#160;&#160;2&#160;white&#160;&#160;3&#160;black&#160;&#160;4&#160;black</text>
+<text x="880" y="638" font-size="12" text-anchor="start" fill="#1f2328">&#160;&#160;5&#160;yellow&#160;&#160;6&#160;white&#160;&#160;7&#160;red</text>
+<text x="880" y="657" font-size="12" text-anchor="start" fill="#1a7f37">&#160;&#160;JX&#160;colours&#160;clear&#160;in&#160;photo&#160;P02.</text>
+<text x="880" y="676" font-size="12" text-anchor="start" fill="#c62828">&#160;&#160;JY:&#160;wires&#160;2&#160;and&#160;6&#160;hidden&#160;in&#160;the&#160;photos.</text>
+<text x="880" y="695" font-size="12" text-anchor="start" fill="#c62828">&#160;&#160;Job&#160;of&#160;each&#160;wire:&#160;UNKNOWN&#160;(galvo&#160;sheet).</text>
+<text x="880" y="714" font-size="12" text-anchor="start" fill="#57606a">&#160;&#160;Pre-wired:&#160;don't&#160;re-pin,&#160;don't&#160;hot-plug.</text>
+<text x="880" y="752" font-size="12" text-anchor="start" fill="#c62828" font-weight="bold">No pin-1 mark is visible on any connector.</text>
+<text x="880" y="771" font-size="12" text-anchor="start" fill="#57606a">'left/middle/right', 'back/front' and 1-7 are</text>
+<text x="880" y="790" font-size="12" text-anchor="start" fill="#57606a">our own labels, not the maker's pin numbers.</text>
+</svg>

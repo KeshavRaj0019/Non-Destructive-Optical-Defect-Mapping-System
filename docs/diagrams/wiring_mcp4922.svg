@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="340" viewBox="0 0 640 340" font-family="'DejaVu Sans Mono','Liberation Mono',Menlo,Consolas,monospace" xml:space="preserve" style="white-space:pre">
+<title>MCP4922 pinout</title>
+<desc>MCP4922 DAC pinout as wired in this project.</desc>
+<rect x="0" y="0" width="640" height="340" fill="#ffffff"/>
+<rect x="260" y="80" width="120" height="202" rx="3" fill="#fafbfc" stroke="#1a7f37" stroke-width="1.8"/>
+<path d="M 310.0 80 A 10 10 0 0 0 330.0 80" fill="none" stroke="#1a7f37" stroke-width="1.4"/>
+<text x="320.0" y="50" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="bold">MCP4922-E/P&#160;&#160;(DIP-14,&#160;top&#160;view)</text>
+<text x="320.0" y="68" font-size="11" text-anchor="middle" fill="#1a7f37">dual 12-bit DAC - datasheet pinout</text>
+<rect x="246" y="99.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="266" y="107.0" font-size="11" text-anchor="start" fill="#57606a">1</text>
+<text x="240" y="107.0" font-size="12" text-anchor="end" fill="#1a7f37">VDD +5V</text>
+<rect x="380" y="99.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="374" y="107.0" font-size="11" text-anchor="end" fill="#57606a">14</text>
+<text x="400" y="107.0" font-size="12" text-anchor="start" fill="#1a7f37">VOUTA -&gt;X</text>
+<rect x="246" y="125.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="266" y="133.0" font-size="11" text-anchor="start" fill="#57606a">2</text>
+<text x="240" y="133.0" font-size="12" text-anchor="end" fill="#8c959f">NC</text>
+<rect x="380" y="125.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="374" y="133.0" font-size="11" text-anchor="end" fill="#57606a">13</text>
+<text x="400" y="133.0" font-size="12" text-anchor="start" fill="#1a7f37">VREFA +5V</text>
+<rect x="246" y="151.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="266" y="159.0" font-size="11" text-anchor="start" fill="#57606a">3</text>
+<text x="240" y="159.0" font-size="12" text-anchor="end" fill="#1a7f37">/CS &lt;-D10</text>
+<rect x="380" y="151.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="374" y="159.0" font-size="11" text-anchor="end" fill="#57606a">12</text>
+<text x="400" y="159.0" font-size="12" text-anchor="start" fill="#1a7f37">VSS GND</text>
+<rect x="246" y="177.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="266" y="185.0" font-size="11" text-anchor="start" fill="#57606a">4</text>
+<text x="240" y="185.0" font-size="12" text-anchor="end" fill="#1a7f37">SCK &lt;-D13</text>
+<rect x="380" y="177.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="374" y="185.0" font-size="11" text-anchor="end" fill="#57606a">11</text>
+<text x="400" y="185.0" font-size="12" text-anchor="start" fill="#1a7f37">VREFB +5V</text>
+<rect x="246" y="203.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="266" y="211.0" font-size="11" text-anchor="start" fill="#57606a">5</text>
+<text x="240" y="211.0" font-size="12" text-anchor="end" fill="#1a7f37">SDI &lt;-D11</text>
+<rect x="380" y="203.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="374" y="211.0" font-size="11" text-anchor="end" fill="#57606a">10</text>
+<text x="400" y="211.0" font-size="12" text-anchor="start" fill="#1a7f37">VOUTB -&gt;Y</text>
+<rect x="246" y="229.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="266" y="237.0" font-size="11" text-anchor="start" fill="#57606a">6</text>
+<text x="240" y="237.0" font-size="12" text-anchor="end" fill="#8c959f">NC</text>
+<rect x="380" y="229.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="374" y="237.0" font-size="11" text-anchor="end" fill="#57606a">9</text>
+<text x="400" y="237.0" font-size="12" text-anchor="start" fill="#1a7f37">/SHDN +5V</text>
+<rect x="246" y="255.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="266" y="263.0" font-size="11" text-anchor="start" fill="#57606a">7</text>
+<text x="240" y="263.0" font-size="12" text-anchor="end" fill="#8c959f">NC</text>
+<rect x="380" y="255.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="374" y="263.0" font-size="11" text-anchor="end" fill="#57606a">8</text>
+<text x="400" y="263.0" font-size="12" text-anchor="start" fill="#1a7f37">/LDAC &lt;-D8</text>
+<circle cx="282" cy="92" r="3" fill="#1a7f37" stroke="#1a7f37" stroke-width="1.4"/>
+<text x="30" y="318" font-size="11" text-anchor="start" fill="#57606a">Green = connected, grey = leave unconnected (NC).</text>
+</svg>

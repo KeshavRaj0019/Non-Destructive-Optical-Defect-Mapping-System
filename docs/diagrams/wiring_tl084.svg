@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="340" viewBox="0 0 640 340" font-family="'DejaVu Sans Mono','Liberation Mono',Menlo,Consolas,monospace" xml:space="preserve" style="white-space:pre">
+<title>TL084 pinout</title>
+<desc>TL084 op-amp pinout as wired in this project.</desc>
+<rect x="0" y="0" width="640" height="340" fill="#ffffff"/>
+<rect x="260" y="80" width="120" height="202" rx="3" fill="#fafbfc" stroke="#1a7f37" stroke-width="1.8"/>
+<path d="M 310.0 80 A 10 10 0 0 0 330.0 80" fill="none" stroke="#1a7f37" stroke-width="1.4"/>
+<text x="320.0" y="50" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="bold">TL084CN&#160;&#160;(DIP-14,&#160;top&#160;view)</text>
+<text x="320.0" y="68" font-size="11" text-anchor="middle" fill="#1a7f37">quad op-amp - datasheet pinout</text>
+<rect x="246" y="99.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="266" y="107.0" font-size="11" text-anchor="start" fill="#57606a">1</text>
+<text x="240" y="107.0" font-size="12" text-anchor="end" fill="#1a7f37">OUT1 -&gt;X</text>
+<rect x="380" y="99.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="374" y="107.0" font-size="11" text-anchor="end" fill="#57606a">14</text>
+<text x="400" y="107.0" font-size="12" text-anchor="start" fill="#8c959f">OUT4</text>
+<rect x="246" y="125.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="266" y="133.0" font-size="11" text-anchor="start" fill="#57606a">2</text>
+<text x="240" y="133.0" font-size="12" text-anchor="end" fill="#1a7f37">IN1-</text>
+<rect x="380" y="125.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="374" y="133.0" font-size="11" text-anchor="end" fill="#57606a">13</text>
+<text x="400" y="133.0" font-size="12" text-anchor="start" fill="#8c959f">IN4- =OUT4</text>
+<rect x="246" y="151.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="266" y="159.0" font-size="11" text-anchor="start" fill="#57606a">3</text>
+<text x="240" y="159.0" font-size="12" text-anchor="end" fill="#1a7f37">IN1+</text>
+<rect x="380" y="151.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="374" y="159.0" font-size="11" text-anchor="end" fill="#57606a">12</text>
+<text x="400" y="159.0" font-size="12" text-anchor="start" fill="#8c959f">IN4+ GND</text>
+<rect x="246" y="177.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="266" y="185.0" font-size="11" text-anchor="start" fill="#57606a">4</text>
+<text x="240" y="185.0" font-size="12" text-anchor="end" fill="#1a7f37">V+ +15V</text>
+<rect x="380" y="177.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="374" y="185.0" font-size="11" text-anchor="end" fill="#57606a">11</text>
+<text x="400" y="185.0" font-size="12" text-anchor="start" fill="#1a7f37">V- -15V</text>
+<rect x="246" y="203.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="266" y="211.0" font-size="11" text-anchor="start" fill="#57606a">5</text>
+<text x="240" y="211.0" font-size="12" text-anchor="end" fill="#1a7f37">IN2+</text>
+<rect x="380" y="203.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="374" y="211.0" font-size="11" text-anchor="end" fill="#57606a">10</text>
+<text x="400" y="211.0" font-size="12" text-anchor="start" fill="#1a7f37">IN3+ 2.5V</text>
+<rect x="246" y="229.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="266" y="237.0" font-size="11" text-anchor="start" fill="#57606a">6</text>
+<text x="240" y="237.0" font-size="12" text-anchor="end" fill="#1a7f37">IN2-</text>
+<rect x="380" y="229.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="374" y="237.0" font-size="11" text-anchor="end" fill="#57606a">9</text>
+<text x="400" y="237.0" font-size="12" text-anchor="start" fill="#1a7f37">IN3- =OUT3</text>
+<rect x="246" y="255.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="266" y="263.0" font-size="11" text-anchor="start" fill="#57606a">7</text>
+<text x="240" y="263.0" font-size="12" text-anchor="end" fill="#1a7f37">OUT2 -&gt;Y</text>
+<rect x="380" y="255.0" width="14" height="8" rx="1" fill="#c9ced6" stroke="#8c959f" stroke-width="1"/>
+<text x="374" y="263.0" font-size="11" text-anchor="end" fill="#57606a">8</text>
+<text x="400" y="263.0" font-size="12" text-anchor="start" fill="#1a7f37">OUT3 VMID</text>
+<circle cx="282" cy="92" r="3" fill="#1a7f37" stroke="#1a7f37" stroke-width="1.4"/>
+<text x="30" y="318" font-size="11" text-anchor="start" fill="#57606a">Green = used, grey = spare amplifier 4 (tie off as shown).</text>
+</svg>
