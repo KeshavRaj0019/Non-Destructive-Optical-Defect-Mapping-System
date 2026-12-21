@@ -176,6 +176,8 @@ Power down in reverse: PSU mains off first, then USB.
 
 ## 6. Using the program
 
+`python src/galvo.py /dev/ttyUSB0 move [--laser]`: type `X Y` in mm to move, `h` = centre, `q` = quit.
+
 Activate the venv first (`source .venv/bin/activate`), and run from the project root.
 Every run (except `ports`) is logged: `logs/run_index.csv` gets one summary row and
 `logs/runs/<date>/` gets the full log with all serial traffic, warnings and errors.

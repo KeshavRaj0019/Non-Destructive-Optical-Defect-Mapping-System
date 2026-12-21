@@ -416,11 +416,45 @@ def run_and_wait(g, pts, pps):
     g.log.info(f"pattern ran {time.time() - t:.1f} s")
 
 
+def move_loop(g, cal, a, run):
+    """Keep the port open and move to each typed plane coordinate (mm)."""
+    x0, x1, y0, y1 = cal.extent or (0, 0, 0, 0)
+    print(f"Calibrated square: X {x0:g}..{x1:g} mm, Y {y0:g}..{y1:g} mm")
+    print("Type: X Y (mm) to move, h = centre, q = quit")
+    while True:
+        try:
+            text = input("move> ").strip().lower()
+        except EOFError:
+            return
+        if text == "q":
+            return
+        if text == "h":
+            g.home()
+            continue
+        try:
+            X, Y = (float(v) for v in text.replace(",", " ").split())
+            if not (np.isfinite(X) and np.isfinite(Y)):
+                raise ValueError
+        except ValueError:
+            print("  Enter two numbers, for example: 5 -2.5")
+            continue
+        if not cal.reachable(X, Y):
+            run.warn(f"move ({X:g}, {Y:g}) mm is not reachable: skipped")
+            print("  Not reachable, beam not moved.")
+            continue
+        if not cal.inside(X, Y):
+            run.warn(f"move ({X:g}, {Y:g}) mm is outside the calibrated square")
+            print("  Warning: outside the calibrated square, less accurate.")
+        xc, yc = cal.to_dac(X, Y)
+        g.goto(xc, yc, laser=a.laser)
+        print(f"  at ({X:g}, {Y:g}) mm, DAC codes ({round(xc)}, {round(yc)})")
+
+
 def main():
     ap = argparse.ArgumentParser(description="Galvo scanner control via Arduino Nano")
     ap.add_argument("port", help="serial port, e.g. /dev/ttyUSB0, or 'ports' to list")
     ap.add_argument("action", nargs="?",
-                    choices=["status", "goto", "pattern", "calibrate", "point", "outline", "path"])
+                    choices=["status", "goto", "pattern", "calibrate", "point", "outline", "path", "move"])
     ap.add_argument("args", nargs="*")
     ap.add_argument("--size", type=float, default=0.3, help="pattern size 0..1 (default 0.3)")
     ap.add_argument("--pps", type=int, default=6000, help="points per second (100..20000)")
@@ -534,6 +568,8 @@ def run_action(a, run):
             g.goto(xc, yc, laser=a.laser)
             print(f"({X:g}, {Y:g}) mm -> DAC codes ({xc:.1f}, {yc:.1f})")
             input("Pointing - press Enter to release ")
+        elif a.action == "move":
+            move_loop(g, load_cal(), a, run)
         elif a.action == "outline":
             cal = load_cal()
             pts = to_plane_codes(cal, gate(outline_points(cal), a.laser))
