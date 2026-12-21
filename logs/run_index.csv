@@ -30,3 +30,8 @@ start,duration_s,action,args,port,mode,status,errors,warnings,first_problem,log_
 2026-12-21 15:36:27,783.2,gui,,/dev/ttyUSB0,direct,ok,0,0,,logs/runs/2026-12-21/153627_gui.log
 2026-12-21 15:50:18,65.7,gui,,/dev/ttyUSB0,direct,ok,0,0,,logs/runs/2026-12-21/155018_gui.log
 2026-12-21 15:53:23,12.3,gui,,/dev/ttyUSB0,direct,ok,0,0,,logs/runs/2026-12-21/155323_gui.log
+2026-12-21 16:49:34,35.0,gui,,/dev/ttyUSB0,direct,ok,0,0,,logs/runs/2026-12-21/164934_gui.log
+2026-12-21 16:55:32,1083.2,calibrate,,/dev/ttyUSB0,direct,ok,0,0,,logs/runs/2026-12-21/165532_calibrate.log
+2026-12-21 17:13:45,18.9,gui,,/dev/ttyUSB0,direct,ok,0,0,,logs/runs/2026-12-21/171345_gui.log
+2026-12-21 17:14:40,230.3,gui,,/dev/ttyUSB0,direct,ok,0,0,,logs/runs/2026-12-21/171440_gui.log
+2026-12-21 17:18:45,70.5,gui,,/dev/ttyUSB0,direct,ok,0,0,,logs/runs/2026-12-21/171845_gui.log
