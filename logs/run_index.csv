@@ -16,3 +16,10 @@ start,duration_s,action,args,port,mode,status,errors,warnings,first_problem,log_
 2026-12-19 12:35:39,11.7,pattern,raster,/dev/ttyUSB0,direct,ok,0,0,,logs/runs/2026-12-19/123539_pattern.log
 2026-12-19 12:35:56,51.1,pattern,raster,/dev/ttyUSB0,direct,ok,0,0,,logs/runs/2026-12-19/123556_pattern.log
 2026-12-19 12:40:54,192.6,pattern,raster,/dev/ttyUSB0,direct,ok,0,0,,logs/runs/2026-12-19/124054_pattern.log
+2026-12-21 14:32:21,311.8,calibrate,,/dev/ttyUSB0,direct,ok,0,1,calibration aborted by the user,logs/runs/2026-12-21/143221_calibrate.log
+2026-12-21 14:37:51,125.5,calibrate,,/dev/ttyUSB0,direct,ok,0,1,calibration aborted by the user,logs/runs/2026-12-21/143751_calibrate.log
+2026-12-21 14:40:00,105.3,calibrate,,/dev/ttyUSB0,direct,ok,0,1,calibration aborted by the user,logs/runs/2026-12-21/144000_calibrate.log
+2026-12-21 14:41:48,375.0,calibrate,,/dev/ttyUSB0,direct,ok,0,0,,logs/runs/2026-12-21/144148_calibrate.log
+2026-12-21 14:50:17,56.4,outline,,/dev/ttyUSB0,direct,ok,0,0,,logs/runs/2026-12-21/145017_outline.log
+2026-12-21 14:52:07,20.6,outline,,/dev/ttyUSB0,direct,ok,0,0,,logs/runs/2026-12-21/145207_outline.log
+2026-12-21 14:52:31,7.8,outline,,/dev/ttyUSB0,direct,ok,0,0,,logs/runs/2026-12-21/145231_outline.log

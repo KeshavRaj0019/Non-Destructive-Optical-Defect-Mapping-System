@@ -89,7 +89,7 @@ Compile without hardware is fine. Anything that opens the serial port, uploads f
 - Where we are: step 1 (plane calibration) is installed on the user's repo (applied 20 Dec, offline self-test passed on their machine). It has NOT run on the hardware yet.
 - 20 Dec questions from the user, and the answers given: how calibration works (no coordinates typed: marks 50 mm apart, jog the spot onto each with the keys and press r); whether a plane tilted 30 degrees from the beam normal works (yes, the tilt is absorbed); expected precision (simulation: about 0.3 - 0.5 mm typical on a 100 mm square at 300 mm, see the history section); which distance is assumed (300 mm in the simulation only, the calibration uses none). The user said they will check the open questions tomorrow morning (21 Dec).
 - Next action: the user runs `calibrate` on the real plane once the laser questions below are answered.
-- Waiting on the user: (1) is the laser mounted and aligned onto both mirrors, and its wavelength and power class (asked four times, unanswered); (2) the intended distance and square size; an optional quick laser-on test to measure the real mirror reach was offered, not yet agreed.
+- Waiting on the user: (1) go-ahead for step 3 (GUI); (2) whether marks 5 and 9 were really aimed by eye; (3) the scanner-to-plane distance and the laser's power class and wavelength; (4) GitHub G2: the four counts from the local identity check and the numeric ID of the project account; (5) later, the teammate's GitHub username.
 - Plan: Phase 1 (direct mode): 1 plane calibration (run it on the real plane next), 2 verify the precision, 3 GUI with a square boundary and a pointer. Phase 2 (parked): 4 TL084 and four-quadrant mode, 5 position feedback from driver J4, 6 laser alignment (prerequisite of any laser run). Details in "Roadmap".
 
 ## Roadmap (user goals, 19 Dec 2026): one step at a time, direct mode for most of the experiment
@@ -122,3 +122,4 @@ Phase 2, parked until the driver board is back with the user / four quadrants ar
   1. `path` action sends CSV points as-is: no edge interpolation, no corner dwell, and a hard 300-point limit (`outline` uses 176 of 300).
   2. Parked (phase 2): J4 readings, PSU O6 pin order (U16), PSU isolation check, TL084 build, feedback conditioning; after them update `SETUP.md` section 5, `docs/open_questions.html` (U4, U5, U16, U18), `docs/hardware/driver_board.md` and the diagrams.
   3. The open questions for the user are in "Current status".
+- 21 Dec: the user checked the outline trace by eye and reports it looks right; no numeric offsets were measured, so the 0.134 mm fit error at the marks is still the only precision figure.
