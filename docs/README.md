@@ -16,6 +16,7 @@ Words used here:
 | [`hardware/galvo_motors.md`](hardware/galvo_motors.md) | Galvos, mirrors, mount, beam path, handling |
 | [`hardware/power_supply.md`](hardware/power_supply.md) | TF-DP35 supply: which outputs to use, hazards |
 | [`photos/README.md`](photos/README.md) | Index of the kit photos P01-P15 |
+| [`../data/scans/README.md`](../data/scans/README.md) | Result files written by the GUI raster scan |
 
 Open the `.html` pages in a browser.
 

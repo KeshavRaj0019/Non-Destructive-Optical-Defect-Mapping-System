@@ -27,6 +27,9 @@ This file should be enough to start. Open more only when the task needs it, and 
 ## Layout
 - `src/galvo.py` - the laptop CLI (status, goto, pattern, calibrate, point, outline, path). `Galvo` = serial; `calibrate_plane` = guided 3x3 (or NxN) calibration; `gate()` keeps the laser off unless `--laser`.
 - `src/plane_cal.py` - pure maths, numpy only, no serial: `PlaneCalibration` (models poly2, homography, poly3; plane mm <-> DAC codes; save/load), `grid_points`, offline CLI (`fit`, `eval`, `selftest`) and `SimScanner`, a ray-traced simulated scanner used by the self-test. The GUI will import it.
+- `src/raster.py` - pure Python, no serial, no Tk: `plan_scan` (area, pitch -> ordered calibrated points, drops unreachable ones), `RasterScan` (state machine: start / pause / resume / abort / poll, ETA), `ScanRecorder` (CSV), offline `selftest`.
+- `src/gui.py` - Tkinter dark dashboard (`App`, `DemoGalvo`): click/drag pointer, calibrated raster scan, live position panel, fading trail, X/Y strip chart, Nano readback check. `python src/gui.py demo` runs with no serial port and no run log.
+- `data/scans/scan_<date>_<time>.csv` - one line per commanded scan point (index,row,col,time_s,X_mm,Y_mm,code_x,code_y,laser), written by the GUI; see `data/scans/README.md`.
 - `firmware/galvo_nano/galvo_nano.ino` - Nano firmware. Single file, direct-port SPI to the MCP4922, Timer1 ISR plays the pattern.
 - `data/paths/*.csv` - shapes in mm (`x_mm,y_mm[,laser]`). `data/calibration/cal_<mode>[_<name>].json` (model) and `points_<mode>[_<name>].csv` (raw marks) are created by `calibrate`; direct-mode and shift-mode files sit side by side, each is specific to one DAC mode and one physical plane set-up.
 - `docs/README.md` - index of all docs. `docs/wiring.html` = every pin the user wires; `docs/open_questions.html` = unverified pinout items U1-U19 + full board diagrams; `docs/hardware/{driver_board,galvo_motors,power_supply}.md`; `docs/photos/P01-P15` indexed in `docs/photos/README.md` (refer to photos by P-number).
@@ -45,6 +48,9 @@ python src/galvo.py /dev/ttyUSB0 point 25 -10 --laser                           
 python src/galvo.py /dev/ttyUSB0 outline --laser                                # trace the calibrated square
 python src/plane_cal.py fit data/calibration/points_direct.csv                  # refit offline, no hardware
 python src/plane_cal.py selftest                                                # simulated scanner check
+python src/raster.py selftest                                                   # raster planner check, no hardware
+python src/gui.py demo                                                          # dashboard with a simulated scanner, no serial port
+python src/gui.py /dev/ttyUSB0 [--name X] [--range MM] [--laser]                # dashboard on the hardware
 arduino-cli compile --fqbn arduino:avr:nano firmware/galvo_nano          # use :cpu=atmega328old for clone boards
 arduino-cli upload  --fqbn arduino:avr:nano -p /dev/ttyUSB0 firmware/galvo_nano
 python -m py_compile src/galvo.py              # only static check available; there are no tests
@@ -88,9 +94,9 @@ Compile without hardware is fine. Anything that opens the serial port, uploads f
 ## Current status (replace this section at every update; last updated 2026-12-21)
 - Step 1 (plane calibration) ran on hardware 21 Dec: 3x3, -10..10 mm square, poly2, fit 0.134 mm rms, leave-one-out 0.403 mm. Outline looked right by eye.
 - `move` action (typed X Y in mm, port stays open): installed. No hardware result reported.
-- GUI `src/gui.py` (click/drag pointer): installed. On 21 Dec the install stopped because python3-tk was missing (`sudo apt install python3-tk`). No hardware result reported.
+- GUI `src/gui.py` rewritten 21 Dec as a dark dashboard with a calibrated raster scan (`src/raster.py`), live spot position, fading trail, strip chart, scan files in `data/scans/`. Offline checks passed (headless Tk run on a simulated scanner, fake-serial end-to-end test incl. Esc and laser gating, `raster.py selftest`). NOT run on the hardware yet. The spot shown is the calibrated position of the last acknowledged DAC code (open loop), not a measurement.
 - Direct-mode reach from the saved calibration, along the axes: X -17.0..+17.6 mm, Y -21.3..+16.3 mm. More range or all four quadrants needs a new set-up or the TL084.
-- Next: get the GUI running and try it on the scanner. Still open: precision at non-calibration points (step 2), distance to the plane, laser power class and wavelength, whether marks 5 and 9 were aimed by eye, GitHub G2 identity counts and project account ID, teammate's GitHub username.
+- Next: apply the dashboard, run `python src/gui.py demo`, then try it on the scanner with the laser off and a small area first. Still open: precision at non-calibration points (step 2), distance to the plane, laser power class and wavelength, whether marks 5 and 9 were aimed by eye, GitHub G2 identity counts and project account ID, teammate's GitHub username.
 
 ## Roadmap (user goals, 19 Dec 2026): one step at a time, direct mode for most of the experiment
 Phase 1, direct mode (current):
@@ -124,3 +130,4 @@ Phase 2, parked until the driver board is back with the user / four quadrants ar
   3. The open questions for the user are in "Current status".
 - 21 Dec: the user checked the outline trace by eye and reports it looks right; no numeric offsets were measured, so the 0.134 mm fit error at the marks is still the only precision figure.
 - 21 Dec: added `src/gui.py` (step 3, Tkinter pointer): `python src/gui.py /dev/ttyUSB0 [--name X] [--range MM] [--laser]`. Not yet run on the hardware. The user moved on before numeric precision (step 2) was measured.
+- 21 Dec: dashboard + raster scan added (`src/gui.py` replaced, `src/raster.py`, `data/scans/`). Design: the scan is host-driven stop-and-go (one `P` per point, dwell default 50 ms, minimum 20 ms), so the Nano firmware and its 300-point buffer are untouched. Position display is open loop until driver J4 feedback exists (roadmap step 5). Safety: laser off unless `--laser` and the tick box; a scan with laser on asks for confirmation; Esc, scan end, abort and errors send `L 0`; window close / crash homes via `g.close()`. Not yet run on the hardware.

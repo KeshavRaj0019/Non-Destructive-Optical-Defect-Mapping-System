@@ -17,12 +17,15 @@ galvo_scanner/
 ├── requirements.txt             <- Python dependencies
 ├── src/galvo.py                 <- laptop control program (serial, patterns, guided calibration)
 ├── src/plane_cal.py             <- calibration maths (plane mm <-> DAC codes); also runs offline
+├── src/raster.py                <- raster scan planner + state machine + result recorder; offline selftest
+├── src/gui.py                   <- dark dashboard: pointer, calibrated raster scan, live monitoring (Tkinter)
 ├── logs/                        <- written by galvo.py on every run (see logs/README.md)
 ├── firmware/galvo_nano/
 │   └── galvo_nano.ino           <- Arduino Nano firmware
 ├── data/
 │   ├── calibration/             <- cal_<mode>[_<name>].json + points_<mode>[_<name>].csv from 'calibrate'
-│   └── paths/*.csv              <- shapes in mm: x_mm,y_mm[,laser]
+│   ├── paths/*.csv              <- shapes in mm: x_mm,y_mm[,laser]
+│   └── scans/                   <- scan_<date>_<time>.csv written by the GUI raster scan (see scans/README.md)
 └── docs/
     ├── README.md                <- start here: what each doc is for
     ├── wiring.html              <- pinout of everything you wire, pin by pin
@@ -201,6 +204,28 @@ Options: `--size 0..1`, `--pps 100..20000`, `--invert-x`, `--invert-y`, `--cal F
 `--grid N`, `--side-mm L`, `--model auto|poly2|homography|poly3` (the last four for `calibrate`).
 **The laser stays off in every action unless you pass `--laser`** (patterns and paths included).
 Patterns are limited to 300 points (Nano memory).
+
+### Dashboard and raster scan (`src/gui.py`)
+
+```bash
+python src/gui.py demo                       # preview with NO hardware and no serial port
+python src/gui.py /dev/ttyUSB0 [--name X] [--range MM] [--laser]
+python src/raster.py selftest                # offline check of the scan planner
+```
+Needs `python3-tk` (`sudo apt install python3-tk`) and a calibration for the Nano's DAC mode.
+- Grid: 4 x 4 major cells of 10 minor cells each, spanning the calibrated square (or `--range`).
+- Spot: small dot with a ring; a trail of the last moments fades out (sliders: spot size, trail length).
+- Position panel: X / Y in mm and the DAC codes of the last move the Nano acknowledged. This is the calibrated
+  position (open loop), not a measurement; its accuracy is the calibration's fit error (shown in the panel).
+  Driver J4 feedback is not wired yet. Twice a second the GUI asks the Nano (`?`) and flags a mismatch.
+- Raster scan: area (default = calibrated square), pitch, dwell, serpentine. The laptop sends one calibrated
+  point at a time (`P`), waits the dwell (minimum 20 ms), and moves on, so every point is a known commanded
+  position. Points the scanner cannot reach are dropped (counted in the panel); points outside the calibrated
+  square are kept but flagged. Planned points are dim, visited ones turn teal.
+- Every scan writes `data/scans/scan_<date>_<time>.csv` (one line per point, written as it goes).
+- Keys: arrows nudge 0.1 mm (Shift = 1 mm), Space = pause / resume, Esc = stop the scan and laser off, C = centre.
+- Laser: off unless the GUI was started with `--laser` AND the tick box is on; starting a scan with the laser on
+  asks for confirmation. A scan that ends, is stopped, or fails always sends `L 0`; closing the window homes the mirrors.
 
 ## 7. Calibration (target plane, at any orientation)
 

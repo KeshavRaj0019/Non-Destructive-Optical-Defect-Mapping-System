@@ -25,3 +25,8 @@ start,duration_s,action,args,port,mode,status,errors,warnings,first_problem,log_
 2026-12-21 14:52:31,7.8,outline,,/dev/ttyUSB0,direct,ok,0,0,,logs/runs/2026-12-21/145231_outline.log
 2026-12-21 15:02:15,314.2,move,,/dev/ttyUSB0,direct,ok,0,1,"move (15, 15) mm is not reachable: skipped",logs/runs/2026-12-21/150215_move.log
 2026-12-21 15:08:41,117.3,gui,,/dev/ttyUSB0,direct,ok,0,0,,logs/runs/2026-12-21/150841_gui.log
+2026-12-21 15:26:48,266.4,gui,,/dev/ttyUSB0,direct,ok,0,0,,logs/runs/2026-12-21/152648_gui.log
+2026-12-21 15:33:08,95.1,gui,,/dev/ttyUSB0,direct,ok,0,0,,logs/runs/2026-12-21/153308_gui.log
+2026-12-21 15:36:27,783.2,gui,,/dev/ttyUSB0,direct,ok,0,0,,logs/runs/2026-12-21/153627_gui.log
+2026-12-21 15:50:18,65.7,gui,,/dev/ttyUSB0,direct,ok,0,0,,logs/runs/2026-12-21/155018_gui.log
+2026-12-21 15:53:23,12.3,gui,,/dev/ttyUSB0,direct,ok,0,0,,logs/runs/2026-12-21/155323_gui.log
