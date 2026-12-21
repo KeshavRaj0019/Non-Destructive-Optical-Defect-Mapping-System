@@ -7,6 +7,7 @@ Usage: python src/gui.py /dev/ttyUSB0 [--name side28] [--range 15] [--laser]
 The spot position shown is the CALIBRATED POSITION OF THE LAST DAC CODE THE NANO ACKNOWLEDGED (open loop):
 its accuracy is the calibration's (fit rms in the panel). Driver J4 feedback is not wired yet.
 Keys: arrows nudge 0.1 mm (Shift 1 mm), Space pause/resume scan, Esc stop scan + laser off, C centre.
+hello world
 """
 import argparse
 import re
