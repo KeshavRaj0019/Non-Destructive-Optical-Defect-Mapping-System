@@ -91,11 +91,12 @@ Compile without hardware is fine. Anything that opens the serial port, uploads f
 - In chat, put formulas in display LaTeX blocks, and use full component names (capacitor, not cap).
 - After editing a document or file, give the full updated file, not just the changed parts.
 
-## Current status (replace this section at every update; last updated 2026-12-21)
+## Current status (replace this section at every update; last updated 2026-12-22)
 - Step 1 (plane calibration) ran on hardware 21 Dec: 3x3, -10..10 mm square, poly2, fit 0.134 mm rms, leave-one-out 0.403 mm. Outline looked right by eye.
 - `move` action (typed X Y in mm, port stays open): installed. No hardware result reported.
 - GUI `src/gui.py` rewritten 21 Dec as a dark dashboard with a calibrated raster scan (`src/raster.py`), live spot position, fading trail, strip chart, scan files in `data/scans/`. Offline checks passed (headless Tk run on a simulated scanner, fake-serial end-to-end test incl. Esc and laser gating, `raster.py selftest`). NOT run on the hardware yet. The spot shown is the calibrated position of the last acknowledged DAC code (open loop), not a measurement.
 - Direct-mode reach from the saved calibration, along the axes: X -17.0..+17.6 mm, Y -21.3..+16.3 mm. More range or all four quadrants needs a new set-up or the TL084.
+- 22 Dec: calibration inside the dashboard. `src/gui_cal.py` + hooks in `src/gui.py`: Calibrate... button -> parameter dialog (marks per side, side mm, set-up name, model) -> marks shown on the grid, jog the laser spot (arrows/WASD, +/- step, Enter records, B back) -> result table -> Save and use (writes the same cal_/points_ files as `galvo.py calibrate`; the dashboard switches to the new calibration). Checked headless with a simulated scanner only; NOT run on the hardware yet.
 - Next: apply the dashboard, run `python src/gui.py demo`, then try it on the scanner with the laser off and a small area first. Still open: precision at non-calibration points (step 2), distance to the plane, laser power class and wavelength, whether marks 5 and 9 were aimed by eye, GitHub G2 identity counts and project account ID, teammate's GitHub username.
 
 ## Roadmap (user goals, 19 Dec 2026): one step at a time, direct mode for most of the experiment

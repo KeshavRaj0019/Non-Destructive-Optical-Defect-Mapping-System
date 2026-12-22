@@ -19,6 +19,7 @@ from tkinter import font as tkfont
 from tkinter import messagebox, ttk
 
 from galvo import DAC_MAX, Galvo, RunLog, _NoLog, cal_files
+from gui_cal import CalSession, ask_params
 from plane_cal import PlaneCalibration
 from raster import MIN_DWELL_S, RasterScan, ScanRecorder, plan_scan
 
@@ -80,6 +81,7 @@ class App:
         self.spot_r = tk.DoubleVar(value=2.5)
         self.trail_s = tk.DoubleVar(value=0.4)
         self.allow_laser = allow_laser
+        self.calib = None
 
         self.ui = pick(root, ("Inter", "Ubuntu", "Segoe UI", "DejaVu Sans"), "TkDefaultFont")
         self.mono = pick(root, ("JetBrains Mono", "Ubuntu Mono", "DejaVu Sans Mono", "Consolas"), "TkFixedFont")
@@ -154,11 +156,13 @@ class App:
         tk.Label(b, textvariable=self.v_codes, bg=C["card"], fg=C["text"], font=self.f_mono).pack(anchor="w", pady=(6, 0))
         self.l_sync = tk.Label(b, textvariable=self.v_sync, bg=C["card"], fg=C["dim"], font=self.f_mono)
         self.l_sync.pack(anchor="w")
-        s = self.cal.stats or {}
-        tk.Label(b, text=f"{self.cal.kind} | {self.cal.mode} mode | fit {s.get('rms_mm', float('nan')):.2f} mm rms",
-                 bg=C["card"], fg=C["dim"], font=self.f_mono).pack(anchor="w")
+        tk.Label(b, textvariable=self.v_cal, bg=C["card"], fg=C["dim"], font=self.f_mono).pack(anchor="w")
+        self.set_cal_label()
+        self.b_cal = self.button(b, "Calibrate...", self.open_calibration, "ghost")
+        self.b_cal.pack(anchor="w", pady=(6, 0))
 
         b = self.card(side, "Raster scan")
+        self.side, self.raster_card = side, b.master
         x0, x1, y0, y1 = self.cal.extent or (-self.half, self.half, -self.half, self.half)
         pitch = max(0.1, round((x1 - x0) / 20, 1))
         self.sv = {k: tk.StringVar(value=v) for k, v in dict(
@@ -191,6 +195,7 @@ class App:
             w.pack(side="left", expand=True, fill="x", padx=2)
 
         b = self.card(side, "Manual / laser / display")
+        self.manual_card = b.master
         row = tk.Frame(b, bg=C["card"])
         row.pack(fill="x")
         tk.Label(row, text="Go to X Y (mm)", bg=C["card"], fg=C["dim"], font=self.f_txt).pack(side="left")
@@ -282,8 +287,8 @@ class App:
             cv.create_line(*c, *d, **kw)
             if major:
                 v = -hf + i * step
-                cv.create_text(a[0], b[1] + 14, text=f"{v:g}", fill=C["dim"], font=(self.mono, 8))
-                cv.create_text(c[0] - 8, c[1], text=f"{hf - i * step:g}", fill=C["dim"], font=(self.mono, 8), anchor="e")
+                cv.create_text(a[0], b[1] + 14, text=f"{round(v, 6) + 0:g}", fill=C["dim"], font=(self.mono, 8))
+                cv.create_text(c[0] - 8, c[1], text=f"{round(hf - i * step, 6) + 0:g}", fill=C["dim"], font=(self.mono, 8), anchor="e")
         cv.create_rectangle(*self.px(-hf, hf), *self.px(hf, -hf), outline=C["major"], width=3)
         cv.create_text(self.ox + 2 * hf * self.k, self.oy + 2 * hf * self.k + 26, text="mm", fill=C["dim"], font=(self.mono, 8), anchor="e")
         if self.cal.extent and any(abs(abs(v) - hf) > 1e-6 for v in self.cal.extent):
@@ -300,6 +305,8 @@ class App:
         self.halo = cv.create_oval(0, 0, 0, 0, width=1, tags="dyn")
         self.core = cv.create_oval(0, 0, 0, 0, width=0, tags="dyn")
         self.show_area()
+        if self.calib:
+            self.calib.draw_cal()
 
     def rebuild_plan_items(self):
         for it in self.plan_items:
@@ -325,8 +332,39 @@ class App:
 
     # ---------------------------------------------------------------- manual control
     @property
-    def busy(self):
+    def scanning(self):
         return bool(self.scan and self.scan.state in ("running", "paused"))
+
+    @property
+    def busy(self):
+        return bool(self.calib or self.scanning)
+
+    def set_cal_label(self):
+        s = self.cal.stats or {}
+        self.v_cal.set(f"{self.cal.kind} | {self.cal.mode} mode | fit {s.get('rms_mm', float('nan')):.2f} mm rms")
+
+    def open_calibration(self):
+        if self.busy or self.demo:
+            return
+        p = ask_params(self, C)
+        if p:
+            CalSession(self, C, p).begin()
+
+    def apply_calibration(self, cal):
+        """Switch to a freshly saved calibration: grid size, scan area and spot follow it."""
+        self.cal = cal
+        self.set_cal_label()
+        if cal.extent:
+            x0, x1, y0, y1 = cal.extent
+            self.half = max(abs(v) for v in cal.extent)
+            for k, v in dict(x0=x0, x1=x1, y0=y0, y1=y1, pitch=max(0.1, round((x1 - x0) / 20, 1))).items():
+                self.sv[k].set(f"{v:g}")
+        self.trail.clear()
+        self.hist.clear()
+        self.pos = self.codes = None
+        self.target, self.sent = (0.0, 0.0), None
+        self.layout()
+        self.refresh_preview()
 
     def mouse(self, e):
         self.cv.focus_set()
@@ -358,17 +396,19 @@ class App:
         if not self.laser.get():
             self.g.laser(False)
         self.sent = None
+        if self.calib:
+            self.calib.resend()
         self.l_laser.configure(text="ON" if self.laser.get() else "OFF (safe)", fg=C["bad"] if self.laser.get() else C["ok"])
 
     def panic(self, _=None):
         """Esc: scan aborted, laser off."""
         self.laser.set(False)
         self.on_laser()                                            # sends L 0
-        if self.busy:
+        if self.scanning:
             self.stop_scan()
 
     def space(self, _):
-        if self.busy and not isinstance(self.root.focus_get(), tk.Entry):
+        if self.scanning and not isinstance(self.root.focus_get(), tk.Entry):
             self.toggle_pause()
 
     # ---------------------------------------------------------------- the raster scan
@@ -411,7 +451,8 @@ class App:
         self.buttons()
 
     def buttons(self):
-        run, pause = self.busy, self.scan and self.scan.state == "paused"
+        run, pause = self.scanning, self.scan and self.scan.state == "paused"
+        self.enable(self.b_cal, not self.busy and not self.demo)
         self.enable(self.b_start, not run and bool(self.plan))
         self.enable(self.b_pause, run)
         self.b_pause.configure(text="Resume" if pause else "Pause")
@@ -441,7 +482,7 @@ class App:
         self.buttons()
 
     def toggle_pause(self):
-        if not self.busy:
+        if not self.scanning:
             return
         now = time.monotonic()
         if self.scan.state == "running":
@@ -453,7 +494,7 @@ class App:
         self.buttons()
 
     def stop_scan(self):
-        if self.busy:
+        if self.scanning:
             self.scan.abort(time.monotonic())
             self.finish(f"scan aborted at point {self.scan.i + 1}/{self.scan.n}", "warn")
 
@@ -562,7 +603,9 @@ class App:
 
     def status_panel(self, now):
         sc = self.scan
-        if sc and sc.state in ("running", "paused"):
+        if self.calib:
+            name, fg = "CALIBRATING", C["warn"]
+        elif sc and sc.state in ("running", "paused"):
             n = sc.n
             self.bar["value"] = 100 * (sc.i + 1) / n
             row = sc.current[0] + 1 if sc.current else 0
