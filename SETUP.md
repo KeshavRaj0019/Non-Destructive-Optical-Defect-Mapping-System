@@ -19,6 +19,7 @@ galvo_scanner/
 ├── src/plane_cal.py             <- calibration maths (plane mm <-> DAC codes); also runs offline
 ├── src/raster.py                <- raster scan planner + state machine + result recorder; offline selftest
 ├── src/gui.py                   <- dark dashboard: pointer, calibrated raster scan, live monitoring (Tkinter)
+├── src/gui_cal.py               <- calibration inside the dashboard (Calibrate... button)
 ├── logs/                        <- written by galvo.py on every run (see logs/README.md)
 ├── firmware/galvo_nano/
 │   └── galvo_nano.ino           <- Arduino Nano firmware
@@ -49,6 +50,10 @@ source .venv/bin/activate
 pip install --upgrade pip
 pip install -r requirements.txt
 ```
+
+For the dashboard (`src/gui.py`) install Tkinter BEFORE creating the venv and create the venv with the system Python:
+`sudo apt install python3-tk` and `/usr/bin/python3 -m venv .venv`. A venv made from a conda or pyenv Python can lack Tkinter
+(`No module named tkinter`): `deactivate`, `mv .venv .venv_old`, and rebuild as above.
 
 Serial port permission (once, then log out and back in):
 ```bash
@@ -224,6 +229,15 @@ Needs `python3-tk` (`sudo apt install python3-tk`) and a calibration for the Nan
   square are kept but flagged. Planned points are dim, visited ones turn teal.
 - Every scan writes `data/scans/scan_<date>_<time>.csv` (one line per point, written as it goes).
 - Keys: arrows nudge 0.1 mm (Shift = 1 mm), Space = pause / resume, Esc = stop the scan and laser off, C = centre.
+- Calibrate... (button in the Spot position card, greyed out in `demo` and while a scan runs): a dialog asks for marks per side (3 to 7),
+  the side of the square in mm, a set-up name (becomes the file suffix, like `--name`) and the model (auto, poly2, homography, poly3); it says
+  whether it creates or REPLACES the file. The grid then shows the marks: done = green, current = ringed with crosshair lines, the rest grey.
+  Tick Laser, jog the real spot onto the physical mark (arrows or WASD, + / - change the step, buttons work too) and press Enter or
+  Record mark; B or Back goes back one mark. From the third mark on the next position is predicted. After the last mark (or Finish with
+  6 or more marks) a table shows the fit error of each model and of each mark; choose Save and use, Back to marks or Discard.
+  Saving writes the same `cal_<mode>[_<name>].json` and `points_<mode>[_<name>].csv` as `calibrate`, and the dashboard switches to the new
+  calibration (grid size, scan area, spot). Until then the old calibration stays in use. Esc only switches the laser off; Abort discards
+  the marks after asking. Under a new name, start the dashboard next time with `--name <name>`.
 - Laser: off unless the GUI was started with `--laser` AND the tick box is on; starting a scan with the laser on
   asks for confirmation. A scan that ends, is stopped, or fails always sends `L 0`; closing the window homes the mirrors.
 
@@ -254,6 +268,7 @@ Goal: after one calibration, `point X Y` puts the spot at X, Y mm on the plane, 
    2nd-order model lands within a few tenths of a millimetre; a 5x5 grid (`--grid 5`) allows the 3rd-order
    model and roughly halves that. The limit in practice is how exactly the spot is put on each mark.
    Run `python src/plane_cal.py selftest` to see the simulation.
+7. The same calibration can be run from the dashboard (Calibrate... button, section 6) instead of the terminal.
 
 ## 8. Serial protocol (115200 baud, one command per line)
 
@@ -285,6 +300,8 @@ Every command answers `ok...` or `err...`. Coordinates are 0..4095. Centre is 20
 | Squeal, buzz, hot galvo | Oscillation or over-driving. Power off, reduce size/pps, check trimpots. |
 | Corners rounded at high pps | Normal for 20K galvos. Lower pps or add corner dwell points. |
 | `point` gives offset positions | Recalibrate for the current setup |
+| `No module named tkinter` | `sudo apt install python3-tk`; if it persists the `.venv` was made from a Python without Tkinter: rebuild it (section 2) |
+| Calibrate... button is greyed out | Dashboard is in `demo` mode, or a scan or calibration is already running |
 
 ## 10. Safety summary
 

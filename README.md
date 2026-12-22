@@ -14,7 +14,8 @@ This repository currently holds the **probe-beam scanner**: the galvo mirror har
 |---|---|
 | Galvo scanner hardware (Nano + MCP4922 DAC + galvo driver + X/Y mirrors) | Built, running in *direct mode* (one quadrant) |
 | Firmware and laptop control (`galvo.py`) | Working: patterns, paths, point-to-point moves, logging |
-| Plane calibration (mm on the sample plane to DAC codes) | Implemented and passes the offline self-test; not yet run on the real hardware |
+| Plane calibration (mm on the sample plane to DAC codes) | Done and run on the real hardware (21 Dec 2026): 3x3 marks on a 20 mm square, fit error about 0.13 mm rms at the marks. Accuracy between the marks is not yet measured |
+| Dashboard (`src/gui.py`): pointer, calibrated raster scan, live position, calibration from inside the GUI | In use on the hardware. The position shown is the commanded, calibrated position (open loop), not a measurement |
 | TL084 level shifter (four-quadrant scanning) | Part in hand, not fitted yet |
 | Pump laser, interferometer, photodetector, data acquisition | Planned |
 | Analysis pipeline and defect identification | Planned (see below) |
@@ -62,11 +63,15 @@ If the data hold usable defect signatures, the next step is a convolutional neur
 ├── requirements.txt         Python dependencies (pyserial, numpy)
 ├── src/
 │   ├── galvo.py             laptop control program (serial, patterns, guided calibration)
-│   └── plane_cal.py         calibration maths (plane mm <-> DAC codes), also runs offline
+│   ├── plane_cal.py         calibration maths (plane mm <-> DAC codes), also runs offline
+│   ├── raster.py            raster scan planner, state machine and result recorder, also runs offline
+│   ├── gui.py               dark dashboard: pointer, calibrated raster scan, live monitoring (Tkinter)
+│   └── gui_cal.py           calibration from inside the dashboard (Calibrate... button)
 ├── firmware/galvo_nano/     Arduino Nano firmware
 ├── data/
-│   ├── calibration/         calibration files written by the `calibrate` action
-│   └── paths/               scan paths as CSV (x_mm, y_mm, laser)
+│   ├── calibration/         calibration files written by the `calibrate` action and the dashboard
+│   ├── paths/               scan paths as CSV (x_mm, y_mm, laser)
+│   └── scans/               raster scan results written by the dashboard
 ├── docs/                    wiring pinouts, hardware notes, diagrams, kit photos
 └── logs/                    run index (per-run logs stay local)
 ```
@@ -100,6 +105,7 @@ python src/galvo.py /dev/ttyUSB0 status
 python src/galvo.py /dev/ttyUSB0 pattern circle --size 0.2 --pps 5000
 python src/galvo.py /dev/ttyUSB0 calibrate --grid 3 --side-mm 100 --laser
 python src/galvo.py /dev/ttyUSB0 outline --laser
+python src/gui.py /dev/ttyUSB0 --laser                   # dashboard (needs python3-tk); its Calibrate... button replaces the line above
 ```
 
 Flashing the Nano, wiring the interface board and the serial protocol are covered in [`SETUP.md`](SETUP.md). For wiring pinouts, open hardware questions and photos, start at [`docs/README.md`](docs/README.md).

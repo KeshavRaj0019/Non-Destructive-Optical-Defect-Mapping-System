@@ -1,5 +1,7 @@
 # Galvo Scanner
 
+Part of the Non-Destructive Optical Defect Mapping System (IIT Delhi Physics; authors M. Sriraman and D. S. Keshav Raj; see `README.md`). This repo holds the probe-beam scanner: it steers a probe laser over the sample face so the surface motion of an acoustic wave can be imaged (laser-ultrasound wavefield imaging) and defects located.
+
 Laptop -> Arduino Nano -> MCP4922 DAC -> TL084 level shifter (+/-5 V) -> galvo driver board -> X/Y galvo mirrors.
 The TL084 is in hand but not fitted yet (19 Dec 2026): the project runs in direct mode (DAC straight to the driver, one quadrant) for most of the experiment; the four-quadrant code paths are kept side by side. "Interface board" = the user's own board (Nano + MCP4922, + TL084 later); keep that name in all docs.
 The laptop sends coordinates/patterns over USB serial; the Nano stores up to 300 points and replays them from a timer ISR.
@@ -25,10 +27,11 @@ This file should be enough to start. Open more only when the task needs it, and 
   - Free Nano pins: D2, D3, D4, D6, D7, D9, D12, A0-A3, A6, A7 (A4/A5 kept for a possible I2C converter). Used: D0/D1 USB, D5 laser, D8 /LDAC, D10 /CS, D11 SDI, D13 SCK.
 
 ## Layout
-- `src/galvo.py` - the laptop CLI (status, goto, pattern, calibrate, point, outline, path). `Galvo` = serial; `calibrate_plane` = guided 3x3 (or NxN) calibration; `gate()` keeps the laser off unless `--laser`.
+- `src/galvo.py` - the laptop CLI (status, goto, pattern, calibrate, point, move, outline, path). `Galvo` = serial; `calibrate_plane` = guided 3x3 (or NxN) calibration; `gate()` keeps the laser off unless `--laser`.
 - `src/plane_cal.py` - pure maths, numpy only, no serial: `PlaneCalibration` (models poly2, homography, poly3; plane mm <-> DAC codes; save/load), `grid_points`, offline CLI (`fit`, `eval`, `selftest`) and `SimScanner`, a ray-traced simulated scanner used by the self-test. The GUI will import it.
 - `src/raster.py` - pure Python, no serial, no Tk: `plan_scan` (area, pitch -> ordered calibrated points, drops unreachable ones), `RasterScan` (state machine: start / pause / resume / abort / poll, ETA), `ScanRecorder` (CSV), offline `selftest`.
-- `src/gui.py` - Tkinter dark dashboard (`App`, `DemoGalvo`): click/drag pointer, calibrated raster scan, live position panel, fading trail, X/Y strip chart, Nano readback check. `python src/gui.py demo` runs with no serial port and no run log.
+- `src/gui.py` - Tkinter dark dashboard (`App`, `DemoGalvo`): click/drag pointer, calibrated raster scan, live position panel, fading trail, X/Y strip chart, Nano readback check, and a Calibrate... button. `python src/gui.py demo` runs with no serial port and no run log (Calibrate is disabled there).
+- `src/gui_cal.py` - calibration inside the dashboard (22 Dec): `ask_params` (dialog: marks per side, side mm, set-up name, model), `CalSession` (marks drawn on the grid, jog the spot, record / back / finish / abort, result table, Save and use). Writes the same `cal_*.json` / `points_*.csv` as `galvo.py calibrate`; nothing is saved until Save and use. Grep for `CalSession` or `ask_params` instead of reading it whole.
 - `data/scans/scan_<date>_<time>.csv` - one line per commanded scan point (index,row,col,time_s,X_mm,Y_mm,code_x,code_y,laser), written by the GUI; see `data/scans/README.md`.
 - `firmware/galvo_nano/galvo_nano.ino` - Nano firmware. Single file, direct-port SPI to the MCP4922, Timer1 ISR plays the pattern.
 - `data/paths/*.csv` - shapes in mm (`x_mm,y_mm[,laser]`). `data/calibration/cal_<mode>[_<name>].json` (model) and `points_<mode>[_<name>].csv` (raw marks) are created by `calibrate`; direct-mode and shift-mode files sit side by side, each is specific to one DAC mode and one physical plane set-up.
@@ -46,6 +49,7 @@ python src/galvo.py /dev/ttyUSB0 pattern circle --size 0.2 --pps 5000
 python src/galvo.py /dev/ttyUSB0 calibrate --grid 3 --side-mm 100 --laser      # guided marks on the plane
 python src/galvo.py /dev/ttyUSB0 point 25 -10 --laser                           # plane mm, uses the calibration
 python src/galvo.py /dev/ttyUSB0 outline --laser                                # trace the calibrated square
+python src/galvo.py /dev/ttyUSB0 move [--laser]                                # type X Y in mm repeatedly, h = centre, q = quit
 python src/plane_cal.py fit data/calibration/points_direct.csv                  # refit offline, no hardware
 python src/plane_cal.py selftest                                                # simulated scanner check
 python src/raster.py selftest                                                   # raster planner check, no hardware
@@ -53,7 +57,7 @@ python src/gui.py demo                                                          
 python src/gui.py /dev/ttyUSB0 [--name X] [--range MM] [--laser]                # dashboard on the hardware
 arduino-cli compile --fqbn arduino:avr:nano firmware/galvo_nano          # use :cpu=atmega328old for clone boards
 arduino-cli upload  --fqbn arduino:avr:nano -p /dev/ttyUSB0 firmware/galvo_nano
-python -m py_compile src/galvo.py              # only static check available; there are no tests
+python -m py_compile src/*.py                  # static check; with the offline selftests above (plane_cal, raster) these are the only checks, there are no hardware tests
 ```
 Compile without hardware is fine. Anything that opens the serial port, uploads firmware or turns the laser on needs the user's explicit go-ahead, because it moves real mirrors / emits light.
 
@@ -69,7 +73,7 @@ Compile without hardware is fine. Anything that opens the serial port, uploads f
 - Firmware RAM: 1449 of 2048 bytes already used (70%), pattern buffer is 300 points. Check the `Global variables use ...` line after every firmware edit; do not grow buffers without freeing memory elsewhere.
 
 ## Conventions
-- Python 3, numpy + pyserial only (`requirements.txt`; the GUI will use Tkinter from the standard library, `sudo apt install python3-tk`). `galvo.py` is the only CLI; pure maths goes in `plane_cal.py` (no serial) so the GUI and offline tools can import it.
+- Python 3, numpy + pyserial only (`requirements.txt`; the GUI uses Tkinter from the standard library: `sudo apt install python3-tk`, and the `.venv` must be made from a Python that has it; on 22 Dec the user's `.venv` had none and was rebuilt with `/usr/bin/python3 -m venv .venv`). `galvo.py` is the only CLI; pure maths goes in `plane_cal.py` (no serial) so the GUI and offline tools can import it.
 - Firmware uses direct port manipulation and `F()` strings; keep ISR work minimal (it must finish well inside one 50 us period at 20 kpps).
 - ASCII only in files and docs.
 - Unverified hardware facts: orange (assumed/seller) or red (unknown) in diagrams, listed in `docs/open_questions.html`. Turn them green only when the user confirms with a meter or a readable photo, and update the open-questions row, the diagram script and the hardware note together.
@@ -92,22 +96,23 @@ Compile without hardware is fine. Anything that opens the serial port, uploads f
 - After editing a document or file, give the full updated file, not just the changed parts.
 
 ## Current status (replace this section at every update; last updated 2026-12-22)
-- Step 1 (plane calibration) ran on hardware 21 Dec: 3x3, -10..10 mm square, poly2, fit 0.134 mm rms, leave-one-out 0.403 mm. Outline looked right by eye.
-- `move` action (typed X Y in mm, port stays open): installed. No hardware result reported.
-- GUI `src/gui.py` rewritten 21 Dec as a dark dashboard with a calibrated raster scan (`src/raster.py`), live spot position, fading trail, strip chart, scan files in `data/scans/`. Offline checks passed (headless Tk run on a simulated scanner, fake-serial end-to-end test incl. Esc and laser gating, `raster.py selftest`). NOT run on the hardware yet. The spot shown is the calibrated position of the last acknowledged DAC code (open loop), not a measurement.
-- Direct-mode reach from the saved calibration, along the axes: X -17.0..+17.6 mm, Y -21.3..+16.3 mm. More range or all four quadrants needs a new set-up or the TL084.
-- 22 Dec: calibration inside the dashboard. `src/gui_cal.py` + hooks in `src/gui.py`: Calibrate... button -> parameter dialog (marks per side, side mm, set-up name, model) -> marks shown on the grid, jog the laser spot (arrows/WASD, +/- step, Enter records, B back) -> result table -> Save and use (writes the same cal_/points_ files as `galvo.py calibrate`; the dashboard switches to the new calibration). Checked headless with a simulated scanner only; NOT run on the hardware yet.
-- Next: apply the dashboard, run `python src/gui.py demo`, then try it on the scanner with the laser off and a small area first. Still open: precision at non-calibration points (step 2), distance to the plane, laser power class and wavelength, whether marks 5 and 9 were aimed by eye, GitHub G2 identity counts and project account ID, teammate's GitHub username.
+- Ran on the hardware on 21 Dec (`logs/run_index.csv`: 5 `calibrate`, 3 `outline`, 1 `move`, 10 `gui` runs, 0 errors, 4 warnings in total; scan files in `data/scans/`, the one checked had laser=off). The dashboard is therefore in use. The spot it shows is the calibrated position of the last acknowledged DAC code (open loop), not a measurement.
+- Latest saved calibration (`data/calibration/cal_direct.json`, created 21 Dec 17:13): poly2, 3x3 marks on a 20 mm square (-10..10 mm), fit 0.132 mm rms (worst 0.218), leave-one-out 0.44 mm. It replaced the 14:48 one (0.134 / 0.215 / 0.403). The outline looked right by eye; no numeric precision test yet.
+- 22 Dec: calibration inside the dashboard added (`src/gui_cal.py` + hooks in `src/gui.py`); the user reports it works (after rebuilding the `.venv` with Tkinter).
+- Decision 22 Dec: the user concluded the go-to-coordinates part (`move`, dashboard pointer) without measuring precision at non-mark points and moved on to the GUI.
+- Direct-mode reach from the 14:48 calibration (recompute from the current file): X -17.0..+17.6 mm, Y -21.3..+16.3 mm along the axes. More range or all four quadrants needs a new set-up or the TL084.
+- Next: the user chooses (candidates: measure precision, TL084 / four quadrants, signal acquisition and analysis). Still open: precision at non-calibration points (step 2), distance to the plane, laser power class and wavelength, whether marks 5 and 9 were aimed by eye, GitHub G2 identity counts and project account ID, teammate's GitHub username (ask the user whether these last items still matter).
 
 ## Roadmap (user goals, 19 Dec 2026): one step at a time, direct mode for most of the experiment
 Phase 1, direct mode (current):
-1. Plane calibration: code installed on the user's repo (20 Dec), tested only on a simulated scanner, NOT yet run on hardware. A 3x3 grid of marks (50 mm apart on a 100 mm square) on a plane at any orientation; the user jogs the spot onto each mark (w/a/s/d + Enter, +/- step, r = record, b = back, g X Y, q = finish with 6+, x = abort) and never types coordinates; raw marks and the fitted model are stored per DAC mode and per plane set-up `--name` (for example `--name tilt30`); `point`, `outline`, `path` use it. Before the first run: laser mounted and aligned onto both mirrors, eyewear, beam stop, lowest power; marks drawn and checked with a ruler; distance and square size chosen so the whole square is reachable (see "Distance and reach" in the history).
-2. Verify precision: go to arbitrary X, Y inside the square (outline, test points), measure the error against the marks, and state the precision in mm. Consider `--grid 5` (3rd-order model) if 3x3 is not precise enough.
-3. GUI (`src/gui.py`, Tkinter): a square boundary with a pointer in the middle; clicking or dragging moves the beam to that plane coordinate through the saved calibration (laser off unless ticked). Only after step 2 is verified.
+1. Plane calibration: code installed on the user's repo (20 Dec); run on the hardware on 21 Dec (5 `calibrate` runs). A 3x3 grid of marks (50 mm apart on a 100 mm square) on a plane at any orientation; the user jogs the spot onto each mark (w/a/s/d + Enter, +/- step, r = record, b = back, g X Y, q = finish with 6+, x = abort) and never types coordinates; raw marks and the fitted model are stored per DAC mode and per plane set-up `--name` (for example `--name tilt30`); `point`, `outline`, `path` use it. Before the first run: laser mounted and aligned onto both mirrors, eyewear, beam stop, lowest power; marks drawn and checked with a ruler; distance and square size chosen so the whole square is reachable (see "Distance and reach" in the history).
+2. (DEFERRED by the user on 22 Dec, not done yet) Verify precision: go to arbitrary X, Y inside the square (outline, test points), measure the error against the marks, and state the precision in mm. Consider `--grid 5` (3rd-order model) if 3x3 is not precise enough.
+3. GUI (`src/gui.py`, Tkinter): a square boundary with a pointer in the middle; clicking or dragging moves the beam to that plane coordinate through the saved calibration (laser off unless ticked). Only after step 2 is verified (the user went ahead without it: dashboard built and used 21 Dec, calibration inside it 22 Dec).
 Phase 2, parked until the driver board is back with the user / four quadrants are wanted:
 4. TL084 level shifter (`SETUP.md` section 4, in a DIP socket, plus a 10 kohm pull-up from MCP4922 pin 3 /CS to +5 V; measure PSU O6 pin order U16 and the PSU isolation check first; then `DIRECT_DRIVE 0`, re-flash, calibrate again: it lands in `cal_shift.json`, the direct-mode file stays).
 5. Position feedback from driver J4 (PX / PY, never wired yet): first measure J4 with a meter in direct mode (`goto X 0` for X = 1024, 2048, 3072, 4095 on PX; `goto 0 Y` on PY); then per axis 10 kohm from J4 to a node, 10 kohm from the node to +5 V, node to Nano A0 (X) / A1 (Y), 100 nF to GND, two Schottky diodes (node to +5 V and to GND). Maths: V_node = (V_J4 + Vcc) / 2, count = 512 * (1 + g * (code / 2048 - 1)). Then a firmware read command and a `feedback` action.
 6. Laser alignment onto both mirrors is a prerequisite of running step 1 with the laser (low power first, eyewear, beam stop).
+Phase 3 (planned in `README.md`, not started in this repo): pump laser, interferometer and photodetector, data acquisition synchronised with the scan, analysis and defect identification. Scan CSVs hold only commanded positions, no measured signal yet.
 
 ## Hardware and project history (append dated facts here; do not rewrite old ones)
 - 20 Dec: step 1 (plane calibration) was applied to the user's repo with the apply script (backup in ~/galvo_backups on their machine); its offline self-test passed there. Not yet run on the hardware.
@@ -132,3 +137,7 @@ Phase 2, parked until the driver board is back with the user / four quadrants ar
 - 21 Dec: the user checked the outline trace by eye and reports it looks right; no numeric offsets were measured, so the 0.134 mm fit error at the marks is still the only precision figure.
 - 21 Dec: added `src/gui.py` (step 3, Tkinter pointer): `python src/gui.py /dev/ttyUSB0 [--name X] [--range MM] [--laser]`. Not yet run on the hardware. The user moved on before numeric precision (step 2) was measured.
 - 21 Dec: dashboard + raster scan added (`src/gui.py` replaced, `src/raster.py`, `data/scans/`). Design: the scan is host-driven stop-and-go (one `P` per point, dwell default 50 ms, minimum 20 ms), so the Nano firmware and its 300-point buffer are untouched. Position display is open loop until driver J4 feedback exists (roadmap step 5). Safety: laser off unless `--laser` and the tick box; a scan with laser on asks for confirmation; Esc, scan end, abort and errors send `L 0`; window close / crash homes via `g.close()`. Not yet run on the hardware.
+- 22 Dec corrections to older lines in this file: git is no longer empty (8+ commits by the user, remote `origin` = git@github.com:KeshavRaj0019/Non-Destructive-Optical-Defect-Mapping-System.git; commits and pushes are the user's own, do not make them unasked); calibration files exist (`cal_direct.json`, `points_direct.csv`); "NOT yet run on the hardware" no longer holds for calibration, `outline`, `move`, the dashboard and the raster scan. `README.md` and `SETUP.md` were brought up to date on 22 Dec (status table, layout with `gui_cal.py`, Calibrate button, Tkinter venv note, troubleshooting rows).
+- 21 Dec (from the run log): the same day had 5 calibrations, outlines, a `move` session and 10 dashboard sessions; the calibration was redone at least once (latest 17:13).
+- 22 Dec: calibration in the dashboard. Safety: nothing is saved until Save and use (the old calibration stays in use while calibrating); Esc only switches the laser off, Abort discards (asks first); finish, abort and discard send `L 0`; Calibrate is disabled in demo so the real files cannot be overwritten; the set-up name field gives a separate file (`--name` to load it next time).
+- 22 Dec: README.md status table + layout and SETUP.md (layout, section 2 Tkinter note, section 6 Calibrate button, section 7 step 7, troubleshooting) updated.
